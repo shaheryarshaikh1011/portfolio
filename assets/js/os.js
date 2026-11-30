@@ -110,6 +110,7 @@
         if (!isMobile()) placeWin(el);
         focusWin(el);
         if (!wasVisible && !opts.silent && !reduceMotion) reveal(el, opts.from);
+        if (id === 'career' && !wasVisible) startReading();
         if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
         if (!wasVisible && !opts.silent && (reduceMotion || !el.dataset.card)) play('open');
         var body = $('.win-body', el);
@@ -117,6 +118,25 @@
         if (!opts.silent) { var first = $('.tl-close', el); if (first) first.focus({ preventScroll: true }); }
         syncDock();
     }
+
+    /* ---------------- career reading (in Work) ---------------- */
+    var rcards = $$('.rcard'), meanings = $$('.meanings li'), readTimers = [];
+    function setCard(i, on) {
+        rcards[i].classList.toggle('is-flipped', on);
+        rcards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        meanings[i].classList.toggle('is-shown', on);
+    }
+    function startReading() {
+        readTimers.forEach(clearTimeout); readTimers = [];
+        rcards.forEach(function (c, i) { setCard(i, false); });
+        var base = reduceMotion ? 100 : 2000;
+        rcards.forEach(function (c, i) {
+            readTimers.push(setTimeout(function () { setCard(i, true); play('tap'); }, base + i * 700));
+        });
+    }
+    rcards.forEach(function (c, i) {
+        c.addEventListener('click', function () { setCard(i, !c.classList.contains('is-flipped')); play('tap'); });
+    });
 
     /* tarot reveal: the section's card flies out, then flips over into the window */
     function flipIn(el) {
@@ -273,38 +293,12 @@
     });
 
     /* ---------------- card of the day ---------------- */
-    var DECK = [
-        ['magician', 'The Magician', 'You have every tool on the table. So does he.', 'skills', 'Open Toolkit'],
-        ['chariot', 'The Chariot', 'Momentum wins: 454 routes, one direction.', 'impact', 'See the impact'],
-        ['eight-of-pentacles', 'Eight of Pentacles', 'Craft, repeated daily, becomes mastery.', 'career', 'Open Work'],
-        ['ace-of-wands', 'Ace of Wands', 'A new spark is waiting to be built.', 'projects', 'Open Projects'],
-        ['temperance', 'Temperance', 'Blend the right tools, in the right measure.', 'skills', 'Open Toolkit'],
-        ['justice', 'Justice', 'Every refund counted once. Never twice.', 'impact', 'See the impact'],
-        ['two-of-cups', 'Two of Cups', 'A partnership is in the cards.', 'contact', 'Say hello'],
-        ['six-of-wands', 'Six of Wands', 'Recognition follows the work.', 'resume', 'Open résumé'],
-        ['high-priestess', 'The High Priestess', 'She remembers what matters, by meaning.', 'p-victor', 'Meet VICTOR'],
-        ['hierophant', 'The Hierophant', 'Daily ritual, done calmly.', 'p-iazan', 'Open IAzan'],
-        ['four-of-pentacles', 'Four of Pentacles', 'Know where every rupee goes.', 'p-paisa', 'Open Paisa'],
-        ['six-of-pentacles', 'Six of Pentacles', 'A fair exchange, verified by signature.', 'p-khul', 'Open khuljasimsim'],
-        ['three-of-cups', 'Three of Cups', 'Good conversations, in real time.', 'p-chat', 'Open Chatroom'],
-        ['queen-of-cups', 'Queen of Cups', 'Care, turned into software.', 'p-hms', 'Open HMS'],
-        ['five-of-wands', 'Five of Wands', 'Every builder starts with a scrappy fight.', 'p-old', 'Open Old stuff'],
-        ['fool', 'The Fool', 'Every expert was a beginner who shipped anyway.', 'career', 'Open Work'],
-        ['three-of-pentacles', 'Three of Pentacles', 'Great systems are built together.', 'career', 'Open Work'],
-        ['knight-of-wands', 'Knight of Wands', 'Charging toward the next quest. Open to roles & freelance.', 'contact', 'Hire me']
-    ];
-    var drawnToday = false;
-    function todayIndex() {
-        var d;
-        try { d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { d = new Date().toDateString(); }
-        var h = 0;
-        for (var i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0;
-        return h % DECK.length;
-    }
-    function drawCard(from, random) {
-        var idx = random ? Math.floor(Math.random() * DECK.length) : todayIndex();
-        if (!random && drawnToday) idx = Math.floor(Math.random() * DECK.length);
-        drawnToday = true;
+    var DECK = [["fool", "The Fool", "Start before you feel ready — ship the first version."], ["magician", "The Magician", "You already have the tools. Use them with intent."], ["high-priestess", "The High Priestess", "Trust your instinct — then read the logs before you guess."], ["empress", "The Empress", "Nurture what you have built; growth needs care, not force."], ["emperor", "The Emperor", "Put structure in place. Good boundaries keep systems — and days — stable."], ["hierophant", "The Hierophant", "Learn the conventions before you break them."], ["lovers", "The Lovers", "Choose with your values. The right partnership is a decision, not luck."], ["chariot", "The Chariot", "Pick a direction and hold it — momentum beats perfection."], ["strength", "Strength", "Gentle persistence moves more than force."], ["hermit", "The Hermit", "Step away and think. The answer is quieter than the noise."], ["wheel-of-fortune", "Wheel of Fortune", "Cycles turn. Prepare now for the change you can feel coming."], ["justice", "Justice", "Be fair, be precise — every action has a consequence."], ["hanged-man", "The Hanged Man", "Pause and look from a new angle; the stuck part might be the view."], ["death", "Death", "Let the old version go. Something better needs the space."], ["temperance", "Temperance", "Balance and blend — moderation beats extremes."], ["devil", "The Devil", "Notice what is holding you back. The chain is looser than it looks."], ["tower", "The Tower", "When things break, rebuild on stronger foundations."], ["star", "The Star", "Keep faith in the long game — hope works best paired with effort."], ["moon", "The Moon", "Not everything is clear yet. Move carefully and verify."], ["sun", "The Sun", "Celebrate the win and share the light."], ["judgement", "Judgement", "Reflect honestly, then answer the call to the next level."], ["world", "The World", "Close the loop — finish, ship, and enjoy the completion."], ["ace-of-wands", "Ace of Wands", "A new idea is sparking — prototype it today."], ["two-of-wands", "Two of Wands", "Plan the bigger map; the world is wider than your current repo."], ["three-of-wands", "Three of Wands", "Your ships are coming in. Keep watching the horizon."], ["four-of-wands", "Four of Wands", "Celebrate the milestone — a stable foundation deserves a party."], ["five-of-wands", "Five of Wands", "Healthy competition sharpens you. Debate the idea, not the person."], ["six-of-wands", "Six of Wands", "Accept the recognition gracefully. You earned this one."], ["seven-of-wands", "Seven of Wands", "Stand your ground on what you know is right."], ["eight-of-wands", "Eight of Wands", "Things move fast now — reply, decide, launch."], ["nine-of-wands", "Nine of Wands", "Tired but close. One more push, and guard your energy."], ["ten-of-wands", "Ten of Wands", "You are carrying too much. Delegate something today."], ["page-of-wands", "Page of Wands", "Say yes to the curious idea and explore it like a beginner."], ["knight-of-wands", "Knight of Wands", "Charge ahead — but check the map once in a while."], ["queen-of-wands", "Queen of Wands", "Lead with confidence and warmth; people follow energy."], ["king-of-wands", "King of Wands", "Set the vision and let others build it with you."], ["ace-of-cups", "Ace of Cups", "Open up to new connections — something good is pouring in."], ["two-of-cups", "Two of Cups", "A partnership is forming. Meet it halfway."], ["three-of-cups", "Three of Cups", "Celebrate with your people; wins are better shared."], ["four-of-cups", "Four of Cups", "Look up from the screen — an offer may be right in front of you."], ["five-of-cups", "Five of Cups", "Mourn the spilled cups, then turn to the two still standing."], ["six-of-cups", "Six of Cups", "Revisit an old project or friend; the past has a gift for you."], ["seven-of-cups", "Seven of Cups", "Too many options? Pick one dream and make it real."], ["eight-of-cups", "Eight of Cups", "It is okay to walk away from what no longer fulfils you."], ["nine-of-cups", "Nine of Cups", "Your wish is closer than you think. Enjoy the satisfaction."], ["ten-of-cups", "Ten of Cups", "Invest in the people at home — that is the real success."], ["page-of-cups", "Page of Cups", "Let your creativity surprise you; play is research."], ["knight-of-cups", "Knight of Cups", "Follow the idea you are romantic about — with a plan."], ["queen-of-cups", "Queen of Cups", "Lead with empathy. Listening is a skill."], ["king-of-cups", "King of Cups", "Stay calm under pressure: steady feelings, steady decisions."], ["ace-of-swords", "Ace of Swords", "Cut through the confusion — clarity is one honest question away."], ["two-of-swords", "Two of Swords", "Stuck between two choices? Take off the blindfold and gather facts."], ["three-of-swords", "Three of Swords", "Hard feedback hurts, then heals. Learn and keep going."], ["four-of-swords", "Four of Swords", "Rest. Recovery is part of the work."], ["five-of-swords", "Five of Swords", "Do not win the argument and lose the team."], ["six-of-swords", "Six of Swords", "Move on to calmer waters; a transition is still progress."], ["seven-of-swords", "Seven of Swords", "Work smart, but stay honest about the shortcuts."], ["eight-of-swords", "Eight of Swords", "The limits are mostly in your head. Step out."], ["nine-of-swords", "Nine of Swords", "The 3 a.m. worry is bigger than the bug. Sleep on it."], ["ten-of-swords", "Ten of Swords", "Rock bottom means the only way is up. Begin again."], ["page-of-swords", "Page of Swords", "Stay curious — ask the question everyone is avoiding."], ["knight-of-swords", "Knight of Swords", "Act fast on the idea, just do not skip the tests."], ["queen-of-swords", "Queen of Swords", "Speak the clear truth, kindly."], ["king-of-swords", "King of Swords", "Decide with logic and fairness, then own the call."], ["ace-of-pentacles", "Ace of Pentacles", "A new opportunity with real value — take the offer seriously."], ["two-of-pentacles", "Two of Pentacles", "Juggle priorities with a smile; balance is a skill."], ["three-of-pentacles", "Three of Pentacles", "Great things are built with a team. Share the blueprint."], ["four-of-pentacles", "Four of Pentacles", "Save, but do not grip so tight that nothing can grow."], ["five-of-pentacles", "Five of Pentacles", "Hard times pass, and help is closer than it looks. Ask."], ["six-of-pentacles", "Six of Pentacles", "Give and receive fairly; generosity comes back around."], ["seven-of-pentacles", "Seven of Pentacles", "Be patient with slow growth. Check the harvest — do not uproot it."], ["eight-of-pentacles", "Eight of Pentacles", "Practise the craft daily. Mastery is repetition."], ["nine-of-pentacles", "Nine of Pentacles", "Enjoy the independence you have earned."], ["ten-of-pentacles", "Ten of Pentacles", "Build for the long term — legacy beats quick wins."], ["page-of-pentacles", "Page of Pentacles", "Be a student again; a new skill is worth the effort."], ["knight-of-pentacles", "Knight of Pentacles", "Slow and steady delivers. Keep showing up."], ["queen-of-pentacles", "Queen of Pentacles", "Take care of the practical things — and the people."], ["king-of-pentacles", "King of Pentacles", "Steward your resources wisely so success can last."]];
+    var lastCard = -1;
+    function drawCard(from) {
+        var idx;
+        do { idx = Math.floor(Math.random() * DECK.length); } while (idx === lastCard && DECK.length > 1);
+        lastCard = idx;
         var c = DECK[idx], el = win('card'), src = 'assets/img/cards/' + c[0] + '.webp';
         if (el.classList.contains('is-open')) closeWin(el, true);
         el.dataset.card = src;
@@ -312,13 +306,11 @@
         img.src = src; img.alt = c[1];
         $('#cod-name').textContent = c[1];
         $('#cod-msg').textContent = c[2];
-        var go = $('#cod-go');
-        go.dataset.open = c[3]; go.textContent = c[4];
         open('card', { from: from });
     }
-    $('#logo-btn').addEventListener('click', function () { drawCard(this, false); });
-    $('#widget-draw').addEventListener('click', function () { drawCard(this, false); });
-    $('#cod-again').addEventListener('click', function () { drawCard(this, true); });
+    $('#logo-btn').addEventListener('click', function () { drawCard(this); });
+    $('#widget-draw').addEventListener('click', function () { drawCard(this); });
+    $('#cod-again').addEventListener('click', function () { drawCard(this); });
 
     /* ---------------- keyboard ---------------- */
     document.addEventListener('keydown', function (e) {

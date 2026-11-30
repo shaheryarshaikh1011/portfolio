@@ -58,7 +58,7 @@
 
 <!-- ============ MENU BAR ============ -->
 <header class="menubar">
-    <button type="button" class="mb-logo" id="logo-btn" aria-label="Draw your card of the day" title="Draw your card of the day">
+    <button type="button" class="mb-logo" id="logo-btn" aria-label="Draw a tarot card" title="Draw a card">
         <img src="assets/img/magician-logo.webp" alt="" width="22" height="22">
     </button>
     <button type="button" class="mb-app" id="app-btn" aria-haspopup="true" aria-expanded="false" aria-controls="logo-menu">Shaheryar</button>
@@ -101,7 +101,7 @@
 
 <div class="notif" id="notif" role="status" hidden>
     <img src="assets/img/magician-logo.webp" alt="" width="36" height="36">
-    <div><p class="n-title">Shaheryar OS</p><p class="n-body">Tap the Magician at the top left to draw your card of the day.</p></div>
+    <div><p class="n-title">Shaheryar OS</p><p class="n-body">Tap the Magician at the top left to draw a card and get its advice.</p></div>
     <button type="button" class="n-close" id="notif-close" aria-label="Dismiss">×</button>
 </div>
 
@@ -124,7 +124,7 @@
         </a>
         <button type="button" class="widget widget-card" id="widget-draw">
             <img src="assets/img/magician-card.webp" alt="The Magician tarot card" width="64" height="110">
-            <span><span class="w-label">Card of the day</span><span class="w-big">Draw a card</span><span class="w-sub">Or tap the Magician at the top left.</span></span>
+            <span><span class="w-label">78 cards, one for you</span><span class="w-big">Draw a card</span><span class="w-sub">Or tap the Magician at the top left.</span></span>
         </button>
     </aside>
 
@@ -209,6 +209,19 @@
                 <h2 class="win-title" id="t-career">Work</h2>
             </header>
             <div class="win-body">
+                <section class="reading" aria-label="Career reading">
+                    <p class="reading-title">A three-card career reading</p>
+                    <div class="spread">
+                        <button type="button" class="rcard" aria-label="Turn the Past card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/fool.webp" alt="The Fool" width="128" height="220"></span></span></button>
+                        <button type="button" class="rcard" aria-label="Turn the Present card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/three-of-pentacles.webp" alt="Three of Pentacles" width="128" height="220"></span></span></button>
+                        <button type="button" class="rcard" aria-label="Turn the Future card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/knight-of-wands.webp" alt="Knight of Wands" width="128" height="220"></span></span></button>
+                    </div>
+                    <ol class="meanings">
+                        <li><p class="pos">Past · The Fool</p><p>TCS, then iorta (2021–25): learned everything by building it.</p></li>
+                        <li><p class="pos">Present · Three of Pentacles</p><p>Vernost: the master builder, with a team.</p></li>
+                        <li><p class="pos">Future · Knight of Wands</p><p>Charging toward the next quest — open to roles &amp; freelance.</p></li>
+                    </ol>
+                </section>
                 <article class="job">
                     <p class="job-when">Jul 2025 – present · Mumbai</p>
                     <h3>Software Engineer <span>Vernost</span></h3>
@@ -404,15 +417,15 @@
         </section>
 
         <!-- CARD OF THE DAY -->
-        <section class="win win-card" id="win-card" data-title="Card of the day" data-card="assets/img/cards/magician.webp" aria-labelledby="t-card">
-            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Card of the day"></button><span class="tl tl-off"></span><span class="tl tl-off"></span></div><h2 class="win-title" id="t-card">Card of the day</h2></header>
+        <section class="win win-card" id="win-card" data-title="Your card" data-card="assets/img/cards/magician.webp" aria-labelledby="t-card">
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Your card"></button><span class="tl tl-off"></span><span class="tl tl-off"></span></div><h2 class="win-title" id="t-card">Your card</h2></header>
             <div class="win-body card-body">
                 <img id="cod-img" src="assets/img/cards/magician.webp" alt="The Magician" width="200" height="344">
                 <p class="cod-name" id="cod-name">The Magician</p>
-                <p class="cod-msg" id="cod-msg">You have every tool on the table.</p>
+                <p class="cod-label">Advice</p>
+                <p class="cod-msg" id="cod-msg">You already have the tools. Use them with intent.</p>
                 <div class="btn-row cod-actions">
-                    <button type="button" class="pill pill-primary" id="cod-go" data-open="skills">Open Toolkit</button>
-                    <button type="button" class="pill" id="cod-again">Draw another</button>
+                    <button type="button" class="pill pill-primary" id="cod-again">Draw another</button>
                 </div>
             </div>
         </section>

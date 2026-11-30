@@ -191,6 +191,33 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     will-change: transform, opacity;
 }
 
+/* ---------- career reading (inside Work) ---------- */
+.reading { background: linear-gradient(135deg, rgba(109, 40, 217, .07), rgba(10, 102, 255, .06)); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.reading-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6d28d9; }
+.spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 360px; margin: 0 auto; }
+.rcard { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: 256 / 440; perspective: 1200px; }
+.rc-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, .9, .3, 1); }
+.rcard.is-flipped .rc-inner { transform: rotateY(180deg); }
+.rc-face { position: absolute; inset: 0; border-radius: 4.5% / 2.6%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 10px 24px rgba(10, 10, 40, .28); }
+.rc-front { transform: rotateY(180deg); }
+.rc-front img { width: 100%; height: 100%; display: block; }
+.rc-back {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 215, 106, .9) 0 3px, transparent 4px),
+        radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(255, 215, 106, .55) 22.5% 23.5%, transparent 24%),
+        repeating-linear-gradient(45deg, rgba(255, 215, 106, .12) 0 2px, transparent 2px 12px),
+        repeating-linear-gradient(-45deg, rgba(255, 215, 106, .12) 0 2px, transparent 2px 12px),
+        linear-gradient(160deg, #2b1b5e, #14113a);
+    border: 5px solid #f3ead4;
+    outline: 1.5px solid #b8963a; outline-offset: -10px;
+}
+.meanings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.meanings li { opacity: .3; transition: opacity .5s; text-align: center; }
+.meanings li.is-shown { opacity: 1; }
+.meanings .pos { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #6d28d9; margin-bottom: 3px; }
+.meanings p { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.cod-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #6d28d9; margin-bottom: -10px; }
+
 /* ---------- notification ---------- */
 .notif {
     position: fixed; top: calc(var(--menubar) + 10px); right: 14px; z-index: 8600; width: 340px;
@@ -394,6 +421,8 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     .dk-tip { display: none; }
     .field input, .field-msg textarea { font-size: 16px; }
     .notif { left: 10px; right: 10px; width: auto; }
+    .meanings { gap: 6px; }
+    .meanings p { font-size: 12.5px; }
 }
 
 /* ==========================================================
