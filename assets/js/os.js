@@ -109,15 +109,60 @@
         el.style.display = '';
         if (!isMobile()) placeWin(el);
         focusWin(el);
-        if (!wasVisible && !opts.silent && !reduceMotion) {
-            el.classList.remove('is-opening'); void el.offsetWidth; el.classList.add('is-opening');
-        }
+        if (!wasVisible && !opts.silent && !reduceMotion) reveal(el, opts.from);
         if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
-        if (!wasVisible && !opts.silent) play('open');
+        if (!wasVisible && !opts.silent && (reduceMotion || !el.dataset.card)) play('open');
         var body = $('.win-body', el);
         if (body && !wasVisible) body.scrollTop = 0;
         if (!opts.silent) { var first = $('.tl-close', el); if (first) first.focus({ preventScroll: true }); }
         syncDock();
+    }
+
+    /* tarot reveal: the section's card flies out, then flips over into the window */
+    function flipIn(el) {
+        el.classList.remove('is-opening'); void el.offsetWidth; el.classList.add('is-opening');
+    }
+    function reveal(el, from) {
+        var src = el.dataset.card;
+        if (!src || !el.animate) { flipIn(el); return; }
+        if (el._revealing) return;
+        el._revealing = true;
+        el.style.visibility = 'hidden';
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight, vw = window.innerWidth;
+        var ch = Math.min(380, vh * 0.55), cw = Math.round(ch * 0.56);
+        var cx = Math.min(Math.max(r.left + r.width / 2, cw / 2 + 12), vw - cw / 2 - 12);
+        var cy = Math.min(Math.max(r.top + Math.min(r.height, vh - r.top) / 2, ch / 2 + 12), vh - ch / 2 - 12);
+        var o = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+        var ox = o ? o.left + o.width / 2 : cx, oy = o ? o.top + o.height / 2 : vh;
+        var card = document.createElement('div');
+        card.className = 'reveal-card';
+        card.style.cssText = 'left:' + (cx - cw / 2) + 'px;top:' + (cy - ch / 2) + 'px;width:' + cw + 'px;height:' + ch + 'px;background-image:url("' + src + '")';
+        document.body.appendChild(card);
+        var done = false;
+        function finish() {
+            if (done) return; done = true;
+            card.remove();
+            el.style.visibility = '';
+            el._revealing = false;
+            play('open');
+            el.animate([
+                { transform: 'perspective(1600px) rotateY(-90deg)', opacity: .6 },
+                { transform: 'perspective(1600px) rotateY(0deg)', opacity: 1 }
+            ], { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        }
+        card.animate([
+            { transform: 'translate(' + (ox - cx) + 'px,' + (oy - cy) + 'px) scale(.16) rotate(-10deg)', opacity: 0 },
+            { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 }
+        ], { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' }).finished.then(function () {
+            setTimeout(function () {
+                card.animate([
+                    { transform: 'perspective(1200px) rotateY(0deg)' },
+                    { transform: 'perspective(1200px) rotateY(90deg)' }
+                ], { duration: 380, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(finish, finish);
+            }, 380);
+        }, finish);
+        setTimeout(finish, 2600);
     }
 
     function closeWin(el, quiet) {
@@ -154,7 +199,7 @@
             var id = opener.dataset.open;
             var w = win(id);
             if (isMobile() && id === 'about' && w.classList.contains('is-active')) { closeMenu(); return; }
-            open(id);
+            open(id, { from: opener });
             return;
         }
         var tl = e.target.closest('.tl[data-act]');
