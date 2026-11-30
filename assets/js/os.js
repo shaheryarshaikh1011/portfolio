@@ -110,7 +110,6 @@
         if (!isMobile()) placeWin(el);
         focusWin(el);
         if (!wasVisible && !opts.silent && !reduceMotion) reveal(el, opts.from);
-        if (id === 'reading' && !wasVisible) startReading();
         if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
         if (!wasVisible && !opts.silent && (reduceMotion || !el.dataset.card)) play('open');
         var body = $('.win-body', el);
@@ -118,25 +117,6 @@
         if (!opts.silent) { var first = $('.tl-close', el); if (first) first.focus({ preventScroll: true }); }
         syncDock();
     }
-
-    /* ---------------- career reading ---------------- */
-    var rcards = $$('.rcard'), meanings = $$('.meanings li'), readTimers = [];
-    function setCard(i, on) {
-        rcards[i].classList.toggle('is-flipped', on);
-        rcards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-        meanings[i].classList.toggle('is-shown', on);
-    }
-    function startReading() {
-        readTimers.forEach(clearTimeout); readTimers = [];
-        rcards.forEach(function (c, i) { setCard(i, false); });
-        var base = reduceMotion ? 100 : 1300;
-        rcards.forEach(function (c, i) {
-            readTimers.push(setTimeout(function () { setCard(i, true); play('tap'); }, base + i * 750));
-        });
-    }
-    rcards.forEach(function (c, i) {
-        c.addEventListener('click', function () { setCard(i, !c.classList.contains('is-flipped')); play('tap'); });
-    });
 
     /* tarot reveal: the section's card flies out, then flips over into the window */
     function flipIn(el) {
@@ -270,7 +250,7 @@
 
     /* ---------------- logo / mobile menu ---------------- */
     var menu = $('#logo-menu');
-    var menuBtns = [$('#logo-btn'), $('#burger')];
+    var menuBtns = [$('#app-btn'), $('#burger')];
     function closeMenu() {
         menu.hidden = true;
         menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
@@ -288,17 +268,57 @@
             }
         });
     });
-    /* easter egg: tap the logo five times quickly */
-    var taps = [];
-    $('#logo-btn').addEventListener('click', function () {
-        var now = Date.now();
-        taps = taps.filter(function (t) { return now - t < 2500; });
-        taps.push(now);
-        if (taps.length >= 5) { taps = []; open('card'); }
-    });
     document.addEventListener('pointerdown', function (e) {
-        if (!menu.hidden && !e.target.closest('#logo-menu') && !e.target.closest('#logo-btn') && !e.target.closest('#burger')) closeMenu();
+        if (!menu.hidden && !e.target.closest('#logo-menu') && !e.target.closest('#app-btn') && !e.target.closest('#burger')) closeMenu();
     });
+
+    /* ---------------- card of the day ---------------- */
+    var DECK = [
+        ['magician', 'The Magician', 'You have every tool on the table. So does he.', 'skills', 'Open Toolkit'],
+        ['chariot', 'The Chariot', 'Momentum wins: 454 routes, one direction.', 'impact', 'See the impact'],
+        ['eight-of-pentacles', 'Eight of Pentacles', 'Craft, repeated daily, becomes mastery.', 'career', 'Open Work'],
+        ['ace-of-wands', 'Ace of Wands', 'A new spark is waiting to be built.', 'projects', 'Open Projects'],
+        ['temperance', 'Temperance', 'Blend the right tools, in the right measure.', 'skills', 'Open Toolkit'],
+        ['justice', 'Justice', 'Every refund counted once. Never twice.', 'impact', 'See the impact'],
+        ['two-of-cups', 'Two of Cups', 'A partnership is in the cards.', 'contact', 'Say hello'],
+        ['six-of-wands', 'Six of Wands', 'Recognition follows the work.', 'resume', 'Open résumé'],
+        ['high-priestess', 'The High Priestess', 'She remembers what matters, by meaning.', 'p-victor', 'Meet VICTOR'],
+        ['hierophant', 'The Hierophant', 'Daily ritual, done calmly.', 'p-iazan', 'Open IAzan'],
+        ['four-of-pentacles', 'Four of Pentacles', 'Know where every rupee goes.', 'p-paisa', 'Open Paisa'],
+        ['six-of-pentacles', 'Six of Pentacles', 'A fair exchange, verified by signature.', 'p-khul', 'Open khuljasimsim'],
+        ['three-of-cups', 'Three of Cups', 'Good conversations, in real time.', 'p-chat', 'Open Chatroom'],
+        ['queen-of-cups', 'Queen of Cups', 'Care, turned into software.', 'p-hms', 'Open HMS'],
+        ['five-of-wands', 'Five of Wands', 'Every builder starts with a scrappy fight.', 'p-old', 'Open Old stuff'],
+        ['fool', 'The Fool', 'Every expert was a beginner who shipped anyway.', 'career', 'Open Work'],
+        ['three-of-pentacles', 'Three of Pentacles', 'Great systems are built together.', 'career', 'Open Work'],
+        ['knight-of-wands', 'Knight of Wands', 'Charging toward the next quest. Open to roles & freelance.', 'contact', 'Hire me']
+    ];
+    var drawnToday = false;
+    function todayIndex() {
+        var d;
+        try { d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (e) { d = new Date().toDateString(); }
+        var h = 0;
+        for (var i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0;
+        return h % DECK.length;
+    }
+    function drawCard(from, random) {
+        var idx = random ? Math.floor(Math.random() * DECK.length) : todayIndex();
+        if (!random && drawnToday) idx = Math.floor(Math.random() * DECK.length);
+        drawnToday = true;
+        var c = DECK[idx], el = win('card'), src = 'assets/img/cards/' + c[0] + '.webp';
+        if (el.classList.contains('is-open')) closeWin(el, true);
+        el.dataset.card = src;
+        var img = $('#cod-img');
+        img.src = src; img.alt = c[1];
+        $('#cod-name').textContent = c[1];
+        $('#cod-msg').textContent = c[2];
+        var go = $('#cod-go');
+        go.dataset.open = c[3]; go.textContent = c[4];
+        open('card', { from: from });
+    }
+    $('#logo-btn').addEventListener('click', function () { drawCard(this, false); });
+    $('#widget-draw').addEventListener('click', function () { drawCard(this, false); });
+    $('#cod-again').addEventListener('click', function () { drawCard(this, true); });
 
     /* ---------------- keyboard ---------------- */
     document.addEventListener('keydown', function (e) {

@@ -89,7 +89,8 @@ h1, h2, h3, p { margin: 0; }
 .mb-logo { border: 0; background: none; padding: 3px 8px; border-radius: 6px; cursor: pointer; display: flex; }
 .mb-logo img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; display: block; }
 .mb-logo:hover, .mb-logo[aria-expanded="true"] { background: rgba(255, 255, 255, .5); }
-.mb-app { font-weight: 700; padding: 0 10px 0 4px; }
+.mb-app { font-weight: 700; padding: 3px 9px; border: 0; background: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.mb-app:hover, .mb-app[aria-expanded="true"] { background: rgba(255, 255, 255, .5); }
 .mb-menus { display: flex; gap: 2px; }
 .mb-menus button { border: 0; background: none; padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: 14px; }
 .mb-menus button:hover { background: rgba(255, 255, 255, .5); }
@@ -190,32 +191,6 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     will-change: transform, opacity;
 }
 
-/* ---------- career reading ---------- */
-.win-reading { width: 640px; }
-.spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 4px 0; width: 100%; max-width: 420px; margin: 0 auto; }
-.rcard { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: 256 / 440; perspective: 1200px; }
-.rc-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, .9, .3, 1); }
-.rcard.is-flipped .rc-inner { transform: rotateY(180deg); }
-.rc-face { position: absolute; inset: 0; border-radius: 4.5% / 2.6%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 12px 28px rgba(10, 10, 40, .3); }
-.rc-front { transform: rotateY(180deg); }
-.rc-front img { width: 100%; height: 100%; display: block; }
-.rc-back {
-    background:
-        radial-gradient(circle at 50% 50%, rgba(255, 215, 106, .9) 0 3px, transparent 4px),
-        radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(255, 215, 106, .55) 22.5% 23.5%, transparent 24%),
-        repeating-linear-gradient(45deg, rgba(255, 215, 106, .12) 0 2px, transparent 2px 12px),
-        repeating-linear-gradient(-45deg, rgba(255, 215, 106, .12) 0 2px, transparent 2px 12px),
-        linear-gradient(160deg, #2b1b5e, #14113a);
-    border: 6px solid #f3ead4;
-    outline: 1.5px solid #b8963a; outline-offset: -12px;
-}
-.meanings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.meanings li { background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); opacity: .35; transition: opacity .5s; }
-.meanings li.is-shown { opacity: 1; }
-.meanings .pos { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #6d28d9; margin-bottom: 3px; }
-.meanings p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-.meanings .pill { margin-top: 10px; }
-
 /* ---------- notification ---------- */
 .notif {
     position: fixed; top: calc(var(--menubar) + 10px); right: 14px; z-index: 8600; width: 340px;
@@ -307,10 +282,12 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
 .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .checks li { background: #fff; border-radius: 10px; padding: 11px 14px; font-size: 14.5px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
 .checks li::before { content: '✓'; color: #1a7f37; font-weight: 800; margin-right: 10px; }
-.win-card { width: 320px; }
+.win-card { width: 340px; }
 .card-body { align-items: center; text-align: center; }
 .card-body img { width: 200px; height: auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
-.card-line { font-weight: 700; font-size: 16px; }
+.cod-name { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.cod-msg { font-size: 15px; color: var(--ink-2); line-height: 1.5; max-width: 280px; }
+.cod-actions { justify-content: center; }
 
 /* ---------- projects ---------- */
 .win-projects { width: 560px; }
@@ -416,7 +393,6 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     .dk:hover, .dk:focus-visible { transform: none; }
     .dk-tip { display: none; }
     .field input, .field-msg textarea { font-size: 16px; }
-    .spread { gap: 10px; padding: 0; }
     .notif { left: 10px; right: 10px; width: auto; }
 }
 
