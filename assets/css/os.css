@@ -263,6 +263,8 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
 .win-proj, .win-resume { width: 460px; }
 .proj h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .proj p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.proj .trick { background: linear-gradient(135deg, rgba(10, 102, 255, .08), rgba(197, 139, 255, .12)); border-radius: 12px; padding: 12px 14px 12px 38px; position: relative; color: var(--ink); font-size: 15px; line-height: 1.55; }
+.proj .trick::before { content: '✦'; position: absolute; left: 14px; top: 11px; color: #7c4dff; font-size: 15px; }
 .proj .stack { font: 13px/1.6 var(--mono); color: var(--ink-3); border-top: 1px solid rgba(0, 0, 0, .08); padding-top: 10px; }
 .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
 .tag-live { color: #1a7f37; }
