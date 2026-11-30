@@ -66,6 +66,7 @@ h1, h2, h3, p { margin: 0; }
 .boot-logo { width: 112px; height: 112px; border-radius: 26px; object-fit: cover; box-shadow: 0 0 60px rgba(255, 215, 106, .25); }
 .boot-bar { width: 200px; height: 5px; border-radius: 3px; background: #333; overflow: hidden; }
 .boot-bar span { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; transition: width .35s ease; }
+.boot-text { color: #8e8e93; font-size: 13px; margin-top: -26px; letter-spacing: .02em; }
 
 .shutdown {
     position: fixed; inset: 0; z-index: 9998; background: #000; color: #f5f5f7;
@@ -127,7 +128,11 @@ h1, h2, h3, p { margin: 0; }
 .w-sub { font-size: 13px; color: #515154; margin-top: 4px; display: block; }
 .w-num { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
 .widget-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.widget-link { display: flex; justify-content: space-between; align-items: center; }
+.widget-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+button.widget { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.widget-card { display: flex; gap: 14px; align-items: center; }
+.widget-card img { width: 52px; height: auto; border-radius: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); flex-shrink: 0; }
+button.widget:hover { background: rgba(255, 255, 255, .78); }
 .w-live { font-size: 11px; font-weight: 700; color: #1a7f37; display: block; }
 .w-arrow { font-size: 22px; }
 .widget-link:hover { background: rgba(255, 255, 255, .78); }
@@ -177,19 +182,28 @@ h1, h2, h3, p { margin: 0; }
 .sidebar button, .sidebar a { text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 7px; font-size: 14px; cursor: pointer; }
 .sidebar button:hover, .sidebar a:hover { background: rgba(0, 0, 0, .05); }
 .sidebar .is-current { background: rgba(0, 0, 0, .08); font-weight: 600; }
-.about { padding: 34px 36px 30px; gap: 22px; }
-.about-head { display: flex; gap: 24px; align-items: center; }
-.about-head img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); flex-shrink: 0; }
-.about h1 { font-size: 42px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
-.role { margin-top: 8px; font-size: 16px; color: #515154; }
+.about { padding: 34px 36px 30px; gap: 20px; }
+.headline { font-size: 44px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; }
+.about-head { display: flex; gap: 16px; align-items: center; }
+.about-head img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); flex-shrink: 0; }
+.name { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.role { margin-top: 3px; font-size: 15px; color: #515154; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #1a7f37; background: rgba(40, 200, 64, .12); border-radius: 999px; padding: 6px 12px; align-self: center; }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #28c840; box-shadow: 0 0 0 3px rgba(40, 200, 64, .25); }
 .lede { font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .tile { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-.t-label { font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .02em; }
-.t-num { font-size: 30px; font-weight: 800; color: var(--blue); letter-spacing: -.02em; margin-top: 4px; }
+.t-label { font-size: 13px; color: var(--ink-3); line-height: 1.35; margin-top: 4px; }
+.t-num { font-size: 30px; font-weight: 800; color: var(--blue); letter-spacing: -.02em; line-height: 1.1; }
 
 /* ---------- impact ---------- */
-.win-impact { width: 460px; }
+.win-impact { width: 500px; }
+.win-h { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.feats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.feats li { background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.feats strong { font-size: 19px; font-weight: 800; color: var(--blue); letter-spacing: -.01em; }
+.feats em { font-style: normal; font-size: 12px; color: var(--ink-3); align-self: center; }
+.feats span { grid-column: 1 / -1; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
 .meters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .meters li { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: end; }
 .m-label { font-size: 14px; color: var(--ink-2); }
@@ -206,9 +220,22 @@ h1, h2, h3, p { margin: 0; }
 .job h3 span { color: var(--ink-3); font-weight: 600; }
 .job ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
 .job li + li { margin-top: 5px; }
+.job-sum { font-size: 14.5px; color: var(--ink-2); margin-bottom: 10px; font-style: italic; }
+.themes { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.55; }
+.themes dt { font-weight: 700; color: var(--ink); }
+.themes dd { margin: 0; color: var(--ink-2); }
 
 /* ---------- skills ---------- */
 .win-skills { width: 640px; }
+.table-head { display: flex; gap: 18px; align-items: center; }
+.table-head img { width: 72px; height: auto; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); flex-shrink: 0; }
+.table-head p { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; margin-top: 4px; }
+.suits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.suit { background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.suit-wide { grid-column: 1 / -1; }
+.suit-name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+.suit-name span { font-weight: 500; color: var(--ink-3); }
+.suit p:last-child { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
 .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .skill { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
 .skill h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
@@ -220,7 +247,11 @@ h1, h2, h3, p { margin: 0; }
 .shield::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #28c840; box-shadow: 0 0 0 4px rgba(40, 200, 64, .2); }
 .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .checks li { background: #fff; border-radius: 10px; padding: 11px 14px; font-size: 14.5px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-.checks b { display: inline-block; min-width: 64px; color: #1a7f37; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.checks li::before { content: '✓'; color: #1a7f37; font-weight: 800; margin-right: 10px; }
+.win-card { width: 320px; }
+.card-body { align-items: center; text-align: center; }
+.card-body img { width: 200px; height: auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
+.card-line { font-weight: 700; font-size: 16px; }
 
 /* ---------- projects ---------- */
 .win-projects { width: 560px; }
@@ -303,13 +334,18 @@ h1, h2, h3, p { margin: 0; }
     .sidebar { display: none; }
     .about { padding: 22px 20px; gap: 16px; }
     .about-head { gap: 16px; }
-    .about-head img { width: 80px; height: 80px; }
-    .about h1 { font-size: 28px; }
-    .role { font-size: 14px; }
+    .headline { font-size: 30px; }
+    .about-head img { width: 64px; height: 64px; }
+    .name { font-size: 17px; }
+    .role { font-size: 13px; }
+    .badge { width: 100%; justify-content: center; }
+    .themes { grid-template-columns: 1fr; gap: 2px; }
+    .themes dd { margin-bottom: 8px; }
+    .suits { grid-template-columns: 1fr; }
+    .t-label { font-size: 11.5px; }
     .lede { font-size: 15px; }
     .tiles { gap: 8px; }
     .tile { padding: 10px 12px; }
-    .t-label { font-size: 10px; }
     .t-num { font-size: 22px; }
     .win-body { padding: 18px; }
     .btn-row .pill { flex: 1 1 auto; min-height: 46px; }

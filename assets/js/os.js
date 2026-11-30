@@ -223,6 +223,14 @@
             }
         });
     });
+    /* easter egg: tap the logo five times quickly */
+    var taps = [];
+    $('#logo-btn').addEventListener('click', function () {
+        var now = Date.now();
+        taps = taps.filter(function (t) { return now - t < 2500; });
+        taps.push(now);
+        if (taps.length >= 5) { taps = []; open('card'); }
+    });
     document.addEventListener('pointerdown', function (e) {
         if (!menu.hidden && !e.target.closest('#logo-menu') && !e.target.closest('#logo-btn') && !e.target.closest('#burger')) closeMenu();
     });
