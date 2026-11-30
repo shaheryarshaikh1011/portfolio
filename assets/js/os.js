@@ -277,6 +277,22 @@
     }
     tick(); setInterval(tick, 30000);
 
+    /* ---------------- moon phase (computed, no network) ---------------- */
+    (function () {
+        var synodic = 29.530588853;
+        var ref = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+        var p = (((Date.now() / 86400000 - ref) / synodic) % 1 + 1) % 1;
+        var r = 6.5, cx = 8, cy = 8, k = Math.cos(2 * Math.PI * p), waxing = p < 0.5;
+        var rx = Math.abs(k) * r;
+        var d = 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 ' + (waxing ? 1 : 0) + ' ' + cx + ' ' + (cy + r) +
+            ' A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + (waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + ' ' + cx + ' ' + (cy - r) + 'Z';
+        var name = p < 0.03 || p > 0.97 ? 'New moon' : p < 0.22 ? 'Waxing crescent' : p < 0.28 ? 'First quarter' :
+            p < 0.47 ? 'Waxing gibbous' : p < 0.53 ? 'Full moon' : p < 0.72 ? 'Waning gibbous' : p < 0.78 ? 'Last quarter' : 'Waning crescent';
+        var lit = $('#moon-lit'), moon = $('#moon');
+        if (lit) lit.setAttribute('d', d);
+        if (moon) { moon.setAttribute('aria-label', name); moon.title = name; }
+    })();
+
     /* ---------------- layout switch ---------------- */
     function onLayoutChange() {
         if (isMobile()) {
