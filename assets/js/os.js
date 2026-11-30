@@ -110,6 +110,7 @@
         if (!isMobile()) placeWin(el);
         focusWin(el);
         if (!wasVisible && !opts.silent && !reduceMotion) reveal(el, opts.from);
+        if (id === 'reading' && !wasVisible) startReading();
         if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
         if (!wasVisible && !opts.silent && (reduceMotion || !el.dataset.card)) play('open');
         var body = $('.win-body', el);
@@ -117,6 +118,25 @@
         if (!opts.silent) { var first = $('.tl-close', el); if (first) first.focus({ preventScroll: true }); }
         syncDock();
     }
+
+    /* ---------------- career reading ---------------- */
+    var rcards = $$('.rcard'), meanings = $$('.meanings li'), readTimers = [];
+    function setCard(i, on) {
+        rcards[i].classList.toggle('is-flipped', on);
+        rcards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        meanings[i].classList.toggle('is-shown', on);
+    }
+    function startReading() {
+        readTimers.forEach(clearTimeout); readTimers = [];
+        rcards.forEach(function (c, i) { setCard(i, false); });
+        var base = reduceMotion ? 100 : 1300;
+        rcards.forEach(function (c, i) {
+            readTimers.push(setTimeout(function () { setCard(i, true); play('tap'); }, base + i * 750));
+        });
+    }
+    rcards.forEach(function (c, i) {
+        c.addEventListener('click', function () { setCard(i, !c.classList.contains('is-flipped')); play('tap'); });
+    });
 
     /* tarot reveal: the section's card flies out, then flips over into the window */
     function flipIn(el) {
@@ -352,6 +372,26 @@
     if (mobileMQ.addEventListener) mobileMQ.addEventListener('change', onLayoutChange);
     else if (mobileMQ.addListener) mobileMQ.addListener(onLayoutChange);
 
+    /* ---------------- first-visit tip ---------------- */
+    function showTip(delay) {
+        if (store.get('sos-tip') === '1') return;
+        var n = $('#notif');
+        if (!n) return;
+        var gone = false;
+        function hide() {
+            if (gone) return; gone = true;
+            store.set('sos-tip', '1');
+            n.classList.add('is-leaving');
+            setTimeout(function () { n.hidden = true; }, 400);
+        }
+        $('#notif-close').addEventListener('click', hide);
+        setTimeout(function () {
+            n.hidden = false;
+            play('tap');
+            setTimeout(hide, 7000);
+        }, delay);
+    }
+
     /* ---------------- start ---------------- */
     open('about', { silent: true });
 
@@ -364,10 +404,12 @@
         boot.classList.add('is-done');
         play('boot');
         setTimeout(function () { boot.remove(); }, 500);
+        showTip(1400);
         document.removeEventListener('keydown', finishBoot);
     }
     if (store.get('sos-booted', true) === '1') {
         boot.remove();
+        showTip(900);
     } else {
         var bar = $('#boot-bar');
         var steps = reduceMotion ? [100] : [18, 42, 66, 88, 100];

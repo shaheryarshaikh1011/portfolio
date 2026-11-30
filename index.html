@@ -17,6 +17,22 @@
     <meta name="twitter:image" content="https://portfolio1011.vercel.app/assets/img/og-magician.jpg">
     <meta property="og:url" content="https://portfolio1011.vercel.app/">
     <meta property="og:type" content="website">
+    <link rel="canonical" href="https://portfolio1011.vercel.app/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shaheryar Shaikh",
+        "jobTitle": "Full-Stack Engineer (Backend-Focused)",
+        "url": "https://portfolio1011.vercel.app/",
+        "image": "https://portfolio1011.vercel.app/assets/img/og-magician.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+        "worksFor": { "@type": "Organization", "name": "Vernost" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Mumbai" },
+        "knowsAbout": ["Node.js", "NestJS", "TypeScript", "Microservices", "Redis", "MongoDB", "PostgreSQL", "AWS", "AngularJS", "React"],
+        "sameAs": ["https://github.com/shaheryarshaikh1011", "https://www.linkedin.com/in/shaheryarshaikh/"]
+    }
+    </script>
     <link rel="icon" href="assets/img/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +45,7 @@
 
 <!-- ============ BOOT ============ -->
 <div id="boot" class="boot" aria-hidden="true">
-    <img src="assets/img/magician-logo.jpg" alt="" class="boot-logo" width="112" height="112">
+    <img src="assets/img/magician-logo.webp" alt="" class="boot-logo" width="112" height="112">
     <div class="boot-bar"><span id="boot-bar"></span></div>
     <p class="boot-text">Shuffling the deck…</p>
 </div>
@@ -43,7 +59,7 @@
 <!-- ============ MENU BAR ============ -->
 <header class="menubar">
     <button type="button" class="mb-logo" id="logo-btn" aria-haspopup="true" aria-expanded="false" aria-controls="logo-menu" aria-label="Shaheryar menu">
-        <img src="assets/img/magician-logo.jpg" alt="" width="22" height="22">
+        <img src="assets/img/magician-logo.webp" alt="" width="22" height="22">
     </button>
     <span class="mb-app">Shaheryar</span>
     <nav class="mb-menus" aria-label="Sections">
@@ -68,6 +84,7 @@
 <!-- ============ SHAHERYAR MENU (logo) / MOBILE MENU ============ -->
 <div class="menu" id="logo-menu" hidden>
     <button type="button" data-open="about">About Shaheryar</button>
+    <button type="button" data-open="reading">Career reading</button>
     <div class="menu-mobile-only">
         <button type="button" data-open="impact">Impact</button>
         <button type="button" data-open="career">Work</button>
@@ -81,6 +98,12 @@
     <a href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
     <hr>
     <button type="button" id="shutdown-btn">Shut Down…</button>
+</div>
+
+<div class="notif" id="notif" role="status" hidden>
+    <img src="assets/img/magician-logo.webp" alt="" width="36" height="36">
+    <div><p class="n-title">Shaheryar OS</p><p class="n-body">Tap any icon to draw its card.</p></div>
+    <button type="button" class="n-close" id="notif-close" aria-label="Dismiss">×</button>
 </div>
 
 <main class="desktop" id="desktop">
@@ -100,9 +123,9 @@
             <span><span class="w-live">● LIVE</span><span class="w-big">IAzan</span><span class="w-sub">Prayer times · Quran · dhikr</span></span>
             <span class="w-arrow" aria-hidden="true">↗</span>
         </a>
-        <button type="button" class="widget widget-card" data-open="skills">
-            <img src="assets/img/magician-card.jpg" alt="The Magician tarot card" width="64" height="115">
-            <span><span class="w-label">Card of the day</span><span class="w-big">The Magician</span><span class="w-sub">Turns ideas into working systems.</span></span>
+        <button type="button" class="widget widget-card" data-open="reading">
+            <img src="assets/img/magician-card.webp" alt="The Magician tarot card" width="64" height="110">
+            <span><span class="w-label">Card of the day</span><span class="w-big">The Magician</span><span class="w-sub">Tap for a career reading.</span></span>
         </button>
     </aside>
 
@@ -110,7 +133,7 @@
     <div class="windows" id="windows">
 
         <!-- ABOUT -->
-        <section class="win win-about" data-card="assets/img/cards/magician.jpg" data-card-name="The Magician" id="win-about" data-title="About" aria-labelledby="t-about">
+        <section class="win win-about" data-card="assets/img/cards/magician.webp" data-card-name="The Magician" id="win-about" data-title="About" aria-labelledby="t-about">
             <header class="win-bar">
                 <div class="lights">
                     <button type="button" class="tl tl-close" data-act="close" aria-label="Close About"></button>
@@ -134,7 +157,7 @@
                 <div class="win-body about">
                     <h1 class="headline">I make slow systems disappear.</h1>
                     <div class="about-head">
-                        <img src="assets/img/shaheryar.jpg" alt="Portrait of Shaheryar Shaikh" width="88" height="88">
+                        <img src="assets/img/shaheryar.webp" alt="Portrait of Shaheryar Shaikh" width="88" height="88">
                         <div>
                             <p class="name">Shaheryar Shaikh</p>
                             <p class="role">Full-Stack Engineer, backend at heart · Vernost, Mumbai</p>
@@ -156,7 +179,7 @@
         </section>
 
         <!-- IMPACT -->
-        <section class="win win-impact" data-card="assets/img/cards/chariot.jpg" data-card-name="The Chariot" id="win-impact" data-title="Impact" aria-labelledby="t-impact">
+        <section class="win win-impact" data-card="assets/img/cards/chariot.webp" data-card-name="The Chariot" id="win-impact" data-title="Impact" aria-labelledby="t-impact">
             <header class="win-bar">
                 <div class="lights">
                     <button type="button" class="tl tl-close" data-act="close" aria-label="Close Impact"></button>
@@ -177,7 +200,7 @@
         </section>
 
         <!-- WORK -->
-        <section class="win win-career" data-card="assets/img/cards/eight-of-pentacles.jpg" data-card-name="Eight of Pentacles" id="win-career" data-title="Work" aria-labelledby="t-career">
+        <section class="win win-career" data-card="assets/img/cards/eight-of-pentacles.webp" data-card-name="Eight of Pentacles" id="win-career" data-title="Work" aria-labelledby="t-career">
             <header class="win-bar">
                 <div class="lights">
                     <button type="button" class="tl tl-close" data-act="close" aria-label="Close Work"></button>
@@ -223,7 +246,7 @@
         </section>
 
         <!-- TOOLKIT -->
-        <section class="win win-skills" data-card="assets/img/cards/temperance.jpg" data-card-name="Temperance" id="win-skills" data-title="Toolkit" aria-labelledby="t-skills">
+        <section class="win win-skills" data-card="assets/img/cards/temperance.webp" data-card-name="Temperance" id="win-skills" data-title="Toolkit" aria-labelledby="t-skills">
             <header class="win-bar">
                 <div class="lights">
                     <button type="button" class="tl tl-close" data-act="close" aria-label="Close Toolkit"></button>
@@ -234,7 +257,7 @@
             </header>
             <div class="win-body">
                 <div class="table-head">
-                    <img src="assets/img/magician-card.jpg" alt="The Magician tarot card, Rider-Waite deck (1909)" width="72" height="129">
+                    <img src="assets/img/magician-card.webp" alt="The Magician tarot card, Rider-Waite deck (1909)" width="72" height="129">
                     <div>
                         <h3 class="win-h">The Magician's table</h3>
                         <p>On the card, the Magician has all four suit tools in front of him — one hand up, one hand down. Here's what's on mine.</p>
@@ -252,7 +275,7 @@
         </section>
 
         <!-- PROJECTS -->
-        <section class="win win-projects" data-card="assets/img/cards/ace-of-wands.jpg" data-card-name="Ace of Wands" id="win-projects" data-title="Projects" aria-labelledby="t-projects">
+        <section class="win win-projects" data-card="assets/img/cards/ace-of-wands.webp" data-card-name="Ace of Wands" id="win-projects" data-title="Projects" aria-labelledby="t-projects">
             <header class="win-bar">
                 <div class="lights">
                     <button type="button" class="tl tl-close" data-act="close" aria-label="Close Projects"></button>
@@ -275,7 +298,7 @@
         </section>
 
         <!-- PROJECT WINDOWS -->
-        <section class="win win-proj" data-card="assets/img/cards/high-priestess.jpg" data-card-name="The High Priestess" id="win-p-victor" data-title="VICTOR" aria-labelledby="t-p-victor">
+        <section class="win win-proj" data-card="assets/img/cards/high-priestess.webp" data-card-name="The High Priestess" id="win-p-victor" data-title="VICTOR" aria-labelledby="t-p-victor">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close VICTOR"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise VICTOR"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-victor">VICTOR</h2></header>
             <div class="win-body proj">
                 <p class="tag tag-wip">In progress</p>
@@ -285,7 +308,7 @@
                 <p class="stack">NestJS · Next.js · Supabase · pgvector · SSE · TypeScript</p>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/hierophant.jpg" data-card-name="The Hierophant" id="win-p-iazan" data-title="IAzan" aria-labelledby="t-p-iazan">
+        <section class="win win-proj" data-card="assets/img/cards/hierophant.webp" data-card-name="The Hierophant" id="win-p-iazan" data-title="IAzan" aria-labelledby="t-p-iazan">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close IAzan"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise IAzan"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-iazan">IAzan</h2></header>
             <div class="win-body proj">
                 <p class="tag tag-live">● Live</p>
@@ -296,7 +319,7 @@
                 <div class="btn-row"><a class="pill pill-primary" href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">Open i-azan.vercel.app ↗</a></div>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/four-of-pentacles.jpg" data-card-name="Four of Pentacles" id="win-p-paisa" data-title="Paisa" aria-labelledby="t-p-paisa">
+        <section class="win win-proj" data-card="assets/img/cards/four-of-pentacles.webp" data-card-name="Four of Pentacles" id="win-p-paisa" data-title="Paisa" aria-labelledby="t-p-paisa">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Paisa"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Paisa"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-paisa">Paisa</h2></header>
             <div class="win-body proj">
                 <p class="tag">Private repo</p>
@@ -306,7 +329,7 @@
                 <p class="stack">Node.js · Express · MongoDB · Mongoose · JWT · fast-check</p>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/six-of-pentacles.jpg" data-card-name="Six of Pentacles" id="win-p-khul" data-title="khuljasimsim" aria-labelledby="t-p-khul">
+        <section class="win win-proj" data-card="assets/img/cards/six-of-pentacles.webp" data-card-name="Six of Pentacles" id="win-p-khul" data-title="khuljasimsim" aria-labelledby="t-p-khul">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close khuljasimsim"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise khuljasimsim"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-khul">khuljasimsim</h2></header>
             <div class="win-body proj">
                 <p class="tag">Private repo</p>
@@ -316,7 +339,7 @@
                 <p class="stack">Node.js · Express · MongoDB · Razorpay · Nodemailer · Jest</p>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/three-of-cups.jpg" data-card-name="Three of Cups" id="win-p-chat" data-title="Chatroom" aria-labelledby="t-p-chat">
+        <section class="win win-proj" data-card="assets/img/cards/three-of-cups.webp" data-card-name="Three of Cups" id="win-p-chat" data-title="Chatroom" aria-labelledby="t-p-chat">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Chatroom"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Chatroom"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-chat">Chatroom</h2></header>
             <div class="win-body proj">
                 <p class="tag">Private repo</p>
@@ -326,7 +349,7 @@
                 <p class="stack">Node.js · Express · Socket.io · MongoDB · JWT · bcrypt</p>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/queen-of-cups.jpg" data-card-name="Queen of Cups" id="win-p-hms" data-title="HMS" aria-labelledby="t-p-hms">
+        <section class="win win-proj" data-card="assets/img/cards/queen-of-cups.webp" data-card-name="Queen of Cups" id="win-p-hms" data-title="HMS" aria-labelledby="t-p-hms">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close HMS"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise HMS"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-hms">HMS</h2></header>
             <div class="win-body proj">
                 <p class="tag">Open source</p>
@@ -337,7 +360,7 @@
                 <div class="btn-row"><a class="pill" href="https://github.com/shaheryarshaikh1011/hms" target="_blank" rel="noreferrer">View code ↗</a></div>
             </div>
         </section>
-        <section class="win win-proj" data-card="assets/img/cards/five-of-wands.jpg" data-card-name="Five of Wands" id="win-p-old" data-title="Old stuff" aria-labelledby="t-p-old">
+        <section class="win win-proj" data-card="assets/img/cards/five-of-wands.webp" data-card-name="Five of Wands" id="win-p-old" data-title="Old stuff" aria-labelledby="t-p-old">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Old stuff"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Old stuff"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-old">Old stuff</h2></header>
             <div class="win-body proj">
                 <p class="tag">Open source · 2023</p>
@@ -350,7 +373,7 @@
         </section>
 
         <!-- RESUME -->
-        <section class="win win-resume" data-card="assets/img/cards/six-of-wands.jpg" data-card-name="Six of Wands" id="win-resume" data-title="Résumé" aria-labelledby="t-resume">
+        <section class="win win-resume" data-card="assets/img/cards/six-of-wands.webp" data-card-name="Six of Wands" id="win-resume" data-title="Résumé" aria-labelledby="t-resume">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Résumé"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Résumé"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-resume">Shaheryar_Shaikh_Resume.pdf</h2></header>
             <div class="win-body proj">
                 <div class="pdf-row">
@@ -365,7 +388,7 @@
         </section>
 
         <!-- CONTACT -->
-        <section class="win win-contact" data-card="assets/img/cards/two-of-cups.jpg" data-card-name="Two of Cups" id="win-contact" data-title="New Message" aria-labelledby="t-contact">
+        <section class="win win-contact" data-card="assets/img/cards/two-of-cups.webp" data-card-name="Two of Cups" id="win-contact" data-title="New Message" aria-labelledby="t-contact">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close New Message"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise New Message"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-contact">New Message</h2></header>
             <form class="win-body mail" id="mail-form" action="mailto:sherishaikh2611@gmail.com" method="post" enctype="text/plain">
                 <label class="field"><span>To:</span><input type="text" value="Shaheryar Shaikh <sherishaikh2611@gmail.com>" readonly></label>
@@ -381,11 +404,32 @@
             </form>
         </section>
 
+        <!-- CAREER READING -->
+        <section class="win win-reading" id="win-reading" data-title="Reading" aria-labelledby="t-reading">
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Reading"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Reading"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-reading">Reading</h2></header>
+            <div class="win-body reading">
+                <div>
+                    <h3 class="win-h">A three-card career reading</h3>
+                    <p class="note">Past, present, future. Tap a card to turn it.</p>
+                </div>
+                <div class="spread">
+                    <button type="button" class="rcard" aria-label="Turn the Past card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/fool.webp" alt="The Fool" width="128" height="220"></span></span></button>
+                    <button type="button" class="rcard" aria-label="Turn the Present card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/three-of-pentacles.webp" alt="Three of Pentacles" width="128" height="220"></span></span></button>
+                    <button type="button" class="rcard" aria-label="Turn the Future card" aria-pressed="false"><span class="rc-inner"><span class="rc-face rc-back" aria-hidden="true"></span><span class="rc-face rc-front"><img src="assets/img/cards/knight-of-wands.webp" alt="Knight of Wands" width="128" height="220"></span></span></button>
+                </div>
+                <ol class="meanings">
+                    <li><p class="pos">Past · The Fool</p><p>Set out at TCS in 2021, then iorta — Node.js backends, insurance platforms, Kafka logs. Learned everything by building it.</p></li>
+                    <li><p class="pos">Present · Three of Pentacles</p><p>The master builder at Vernost: 8 services out of one monolith, a Rail line built solo, hotel bookings ~74% faster — craft, with a team.</p></li>
+                    <li><p class="pos">Future · Knight of Wands</p><p>Charging toward the next quest. Open to backend roles &amp; freelance.</p><button type="button" class="pill pill-primary" data-open="contact">Hire me</button></li>
+                </ol>
+            </div>
+        </section>
+
         <!-- EASTER EGG: THE CARD -->
         <section class="win win-card" id="win-card" data-title="The Magician" aria-labelledby="t-card">
             <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close The Magician"></button><span class="tl tl-off"></span><span class="tl tl-off"></span></div><h2 class="win-title" id="t-card">The Magician</h2></header>
             <div class="win-body card-body">
-                <img src="assets/img/magician-card.jpg" alt="The Magician tarot card, Rider-Waite deck (1909)" width="200" height="359">
+                <img src="assets/img/magician-card.webp" alt="The Magician tarot card, Rider-Waite deck (1909)" width="200" height="359">
                 <p class="card-line">You found the card. Now find the bug.</p>
             </div>
         </section>
@@ -405,5 +449,6 @@
 </nav>
 
 <script src="assets/js/os.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
