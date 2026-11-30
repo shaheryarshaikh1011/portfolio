@@ -130,7 +130,7 @@
         el.style.visibility = 'hidden';
         var r = el.getBoundingClientRect();
         var vh = window.innerHeight, vw = window.innerWidth;
-        var ch = Math.min(380, vh * 0.55), cw = Math.round(ch * 0.56);
+        var ch = Math.min(380, vh * 0.55), cw = Math.round(ch * 0.582);
         var cx = Math.min(Math.max(r.left + r.width / 2, cw / 2 + 12), vw - cw / 2 - 12);
         var cy = Math.min(Math.max(r.top + Math.min(r.height, vh - r.top) / 2, ch / 2 + 12), vh - ch / 2 - 12);
         var o = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;

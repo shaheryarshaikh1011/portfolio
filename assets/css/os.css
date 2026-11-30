@@ -185,7 +185,7 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
 /* ---------- tarot reveal ---------- */
 .reveal-card {
     position: fixed; z-index: 7600; pointer-events: none;
-    border-radius: 12px; background: #f5efe0 center / cover no-repeat;
+    border-radius: 4.5% / 2.6%; background: #f5efe0 center / 100% 100% no-repeat;
     box-shadow: 0 30px 70px rgba(10, 10, 40, .45), 0 0 0 1px rgba(0, 0, 0, .15);
     will-change: transform, opacity;
 }
