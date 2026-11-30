@@ -1,854 +1,472 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ff6b3d">
-    <meta name="title" content="Shaheryar Shaikh | MEAN/MERN Stack Developer">
-    <meta
-        name="description"
-        content="Shaheryar Shaikh is a MEAN/MERN Stack Developer building scalable travel-tech products with Node.js, Angular, React, NestJS, MongoDB, AWS, microservices, and REST APIs."
-    >
-    <meta
-        name="keywords"
-        content="Shaheryar Shaikh, MERN Developer, MEAN Developer, Node.js, Angular, React, NestJS, MongoDB, AWS, Portfolio"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#008080">
+    <title>Shaheryar Shaikh — Full-Stack Engineer (Backend-Focused)</title>
+    <meta name="description" content="Shaheryar Shaikh is a backend-focused full-stack engineer in Mumbai with ~5 years building scalable APIs and microservices across travel, insurance and fintech with Node.js, NestJS, Redis and AWS.">
     <meta name="author" content="Shaheryar Shaikh">
-    <link rel="shortcut icon" href="assets/img/aboutme.png" type="image/x-icon">
+    <meta property="og:title" content="Shaheryar Shaikh — Full-Stack Engineer (Backend-Focused)">
+    <meta property="og:description" content="454 REST routes, 8 services, ~74% faster hotel bookings. Boot up Shaheryar OS to see the rest.">
+    <meta property="og:image" content="assets/img/shaheryar.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/shaheryar-pixel.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-        rel="stylesheet"
-    >
-    <link rel="stylesheet" href="assets/css/main.css">
-    <title>Shaheryar Shaikh | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/os.css">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-    <div class="scroll-progress" aria-hidden="true">
-        <span class="scroll-progress-bar"></span>
+
+<!-- ============ BOOT SCREEN ============ -->
+<div id="boot" class="boot" aria-hidden="true">
+    <div class="boot-bios" id="boot-bios"></div>
+    <div class="boot-logo" id="boot-logo">
+        <p class="boot-name">Shaheryar <span>OS</span></p>
+        <p class="boot-ver">Backend Edition · v5.0</p>
+        <div class="boot-progress"><span id="boot-bar"></span></div>
     </div>
+    <p class="boot-skip">Press any key or tap to skip</p>
+</div>
 
-    <div class="page-shell">
-        <header class="topbar">
-            <div class="topbar-inner">
-                <a class="brand" href="#home" aria-label="Go to home">
-                    <span class="brand-mark">SS</span>
-                    <span class="brand-copy">
-                        <strong>Shaheryar Shaikh</strong>
-                        <small>Backend-first product engineer</small>
-                    </span>
-                </a>
-                <button
-                    class="nav-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="primary-menu"
-                    aria-label="Open navigation menu"
-                >
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                </button>
-            </div>
-            <div class="nav-panel" id="primary-menu">
-                <nav class="nav" aria-label="Primary">
-                    <a class="nav-link" href="#home">Home</a>
-                    <a class="nav-link" href="#about">About</a>
-                    <a class="nav-link" href="#experience">Experience</a>
-                    <a class="nav-link" href="#skills">Skills</a>
-                    <a class="nav-link" href="#projects">Projects</a>
-                    <a class="nav-link" href="#in-progress">In Progress</a>
-                    <a class="nav-link" href="#contact">Contact</a>
-                </nav>
-                <a class="button button-secondary nav-cta" href="mailto:sherishaikh2611@gmail.com">Let&apos;s Talk</a>
-            </div>
-        </header>
+<!-- ============ SHUT DOWN SCREEN ============ -->
+<div id="shutdown" class="shutdown" hidden>
+    <p>It's now safe to close this tab.</p>
+    <button type="button" class="btn" id="restart">Restart Shaheryar OS</button>
+</div>
 
-        <main>
-            <section class="hero section" id="home">
-                <div class="hero-copy reveal">
-                    <div class="hero-topline">
-                        <p class="eyebrow">Travel Tech @ Vernost</p>
-                        <span class="hero-availability">Backend-first, product-aware, scaling for real traffic</span>
-                    </div>
-                    <h1>Backend systems that stay fast when the product gets busy.</h1>
-                    <p class="headline">
-                        I build scalable products with Node.js, Angular, React, NestJS, MongoDB,
-                        AWS, microservices, and APIs that are made for real-world traffic.
-                    </p>
-                    <p class="summary">
-                        I work on bookings, integrations, lending, analytics, and automation with a
-                        focus on speed, scale, and user flows that stay clean.
-                    </p>
+<div class="desktop" id="desktop">
 
-                    <div class="hero-highlights" aria-label="Core strengths">
-                        <span>Node.js + NestJS</span>
-                        <span>Travel-tech booking flows</span>
-                        <span>Supplier API integrations</span>
-                        <span>Redis caching</span>
-                        <span>Microservices architecture</span>
-                    </div>
+    <!-- ============ DESKTOP ICONS ============ -->
+    <nav class="icons" aria-label="Desktop">
+        <button type="button" class="ico" data-open="about">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="5" y="3" width="38" height="26" fill="#c0c0c0" stroke="#000" stroke-width="2"/><rect x="9" y="7" width="30" height="18" fill="#000080"/><path d="M14 13h4M14 17h12" stroke="#fff" stroke-width="2"/><rect x="15" y="31" width="18" height="6" fill="#c0c0c0" stroke="#000" stroke-width="2"/></svg>
+            <span>Shaheryar.exe</span>
+        </button>
+        <button type="button" class="ico" data-open="impact">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="4" width="42" height="32" fill="#fff" stroke="#000" stroke-width="2"/><path d="M8 30l9-10 7 5 15-15" fill="none" stroke="#000080" stroke-width="3"/></svg>
+            <span>Impact</span>
+        </button>
+        <button type="button" class="ico" data-open="career">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="9" y="2" width="30" height="36" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 10h20M14 16h20M14 22h20M14 28h12" stroke="#000080" stroke-width="2"/></svg>
+            <span>Career.log</span>
+        </button>
+        <button type="button" class="ico" data-open="projects">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 7h17l4 5h23v26H2z" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg>
+            <span>Projects</span>
+        </button>
+        <button type="button" class="ico" data-open="skills">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="4" width="40" height="32" fill="#c0c0c0" stroke="#000" stroke-width="2"/><path d="M12 12v16M24 12v16M36 12v16" stroke="#000" stroke-width="2"/><rect x="9" y="15" width="6" height="4" fill="#000080"/><rect x="21" y="21" width="6" height="4" fill="#000080"/><rect x="33" y="13" width="6" height="4" fill="#000080"/></svg>
+            <span>Skills</span>
+        </button>
+        <button type="button" class="ico" data-open="defender">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 3l17 6v11c0 9-8 15-17 18C15 35 7 29 7 20V9z" fill="#008000" stroke="#000" stroke-width="2"/><path d="M16 20l6 6 11-12" fill="none" stroke="#fff" stroke-width="3"/></svg>
+            <span>Defender</span>
+        </button>
+        <button type="button" class="ico" data-open="resume">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M10 2h20l8 8v28H10z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M30 2v8h8" fill="none" stroke="#000" stroke-width="2"/><rect x="14" y="22" width="20" height="10" fill="#c00000"/><path d="M17 27h14" stroke="#fff" stroke-width="2"/></svg>
+            <span>Resume.pdf</span>
+        </button>
+        <button type="button" class="ico" data-open="contact">
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="7" width="42" height="28" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 7l21 16 21-16" fill="none" stroke="#000" stroke-width="2"/></svg>
+            <span>Mail me</span>
+        </button>
+    </nav>
 
-                    <div class="hero-actions">
-                        <a class="button button-primary" href="mailto:sherishaikh2611@gmail.com">Start a Conversation</a>
-                    </div>
-                    <div class="hero-secondary-links" aria-label="Social links">
-                        <a
-                            class="hero-secondary-link"
-                            href="https://www.linkedin.com/in/shaheryar-shaikh-0391451a4/"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            LinkedIn
-                        </a>
-                        <a
-                            class="hero-secondary-link"
-                            href="https://github.com/shaheryarshaikh1011"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            GitHub
-                        </a>
-                    </div>
+    <!-- ============ WINDOWS ============ -->
+    <div class="windows" id="windows">
 
-                    <div class="hero-metrics">
-                        <article class="metric-card">
-                            <span class="metric-label">API Speed</span>
-                            <strong class="metric-value">40-50%</strong>
-                            <p>Faster first-hit performance on booking APIs with tuning and caching.</p>
-                        </article>
-                        <article class="metric-card">
-                            <span class="metric-label">Cache Result</span>
-                            <strong class="metric-value">99%</strong>
-                            <p>Up to 99 percent speed improvement on cache hits with Redis-backed flows.</p>
-                        </article>
-                        <article class="metric-card">
-                            <span class="metric-label">Current Focus</span>
-                            <strong class="metric-value">Travel Tech</strong>
-                            <p>Shipping booking journeys, integrations, and stable backend systems at Vernost.</p>
-                        </article>
-                    </div>
-
-                    <a class="scroll-cue" href="#about">Scroll to explore</a>
+        <!-- ABOUT -->
+        <section class="win win-about" id="win-about" data-title="Shaheryar.exe" aria-labelledby="t-about">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-about">Shaheryar.exe</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Shaheryar.exe">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise Shaheryar.exe">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Shaheryar.exe">×</button>
                 </div>
-
-                <aside class="profile-card reveal">
-                    <div class="profile-orbit orbit-one" aria-hidden="true"></div>
-                    <div class="profile-orbit orbit-two" aria-hidden="true"></div>
-                    <div class="profile-image-wrap">
-                        <img src="https://drive.google.com/uc?export=view&id=1PN-spi9KNAJa-W0yMYx8IVfsUY_wStAu" alt="Portrait of Shaheryar Shaikh">
+            </header>
+            <div class="win-body">
+                <div class="inset about">
+                    <figure class="about-photo">
+                        <img id="photo" src="assets/img/shaheryar-pixel.png" data-pixel="assets/img/shaheryar-pixel.png" data-real="assets/img/shaheryar.jpg" alt="Portrait of Shaheryar Shaikh" width="160" height="160">
+                        <button type="button" class="btn btn-sm" id="enhance" aria-pressed="false">Enhance</button>
+                    </figure>
+                    <div class="about-text">
+                        <p class="prompt">C:\&gt; whoami</p>
+                        <h1>Shaheryar<br>Shaikh</h1>
+                        <p class="role">Full-Stack Engineer (Backend-Focused)</p>
+                        <p>~5 years building scalable APIs and microservices across travel, insurance and fintech. Currently shipping travel tech at Vernost, Mumbai.</p>
                     </div>
-                    <div class="profile-content">
-                        <div class="profile-heading">
-                            <p class="profile-tag">Ex-iorta / Ex-TCS</p>
-                            <span class="profile-status">Full-stack when the product needs it</span>
-                        </div>
-                        <h2>Shipping practical engineering across travel, lending, analytics, and automation.</h2>
-                        <p>
-                            I like clean APIs, solid architecture, and just enough frontend care to
-                            make the product feel easier to use.
-                        </p>
-                        <div class="profile-facts">
-                            <article>
-                                <span>Base</span>
-                                <strong>Mumbai, India</strong>
-                            </article>
-                            <article>
-                                <span>Strength</span>
-                                <strong>Performance + scale</strong>
-                            </article>
-                            <article>
-                                <span>Style</span>
-                                <strong>Backend-first delivery</strong>
-                            </article>
-                        </div>
-                        <ul class="profile-points">
-                            <li>Strong focus on travel-tech, bookings, and third-party integrations</li>
-                            <li>Comfortable across backend architecture, product thinking, and frontend polish</li>
-                            <li>Driven by problem solving, continuous learning, and shipping things that last</li>
-                        </ul>
-                    </div>
-                </aside>
-            </section>
-
-            <section class="section" id="about">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">About</p>
-                    <h2>Code that solves product problems, not just tickets</h2>
-                    <p class="section-intro">
-                        I care about performance, maintainability, and user flow equally. Good
-                        systems should run well and stay easy to build on.
-                    </p>
                 </div>
-                <div class="content-grid two-column">
-                    <article class="panel reveal">
-                        <p>
-                            At Vernost, I build travel products where performance, reliability, and
-                            booking flow quality matter every day. I work across Node.js, AngularJS,
-                            React, NestJS, MongoDB, and AWS, with a strong focus on maintainable
-                            systems.
-                        </p>
-                        <p>
-                            Before that, I worked on lending, analytics, automation, OCR, and
-                            internal tools at iorta and TCS, which sharpened both my product sense
-                            and engineering depth.
-                        </p>
-                    </article>
-                    <article class="panel highlight-panel reveal">
-                        <h3>What I bring to a team</h3>
-                        <ul class="detail-list">
-                            <li>Backend systems built for scale with Node.js, Express.js, and NestJS</li>
-                            <li>Frontend execution with AngularJS, React, and React Native when needed</li>
-                            <li>Hands-on delivery with MongoDB, Redis, AWS Lambda, and CloudFormation</li>
-                            <li>Microservices, caching, and supplier integrations that reduce friction</li>
-                            <li>REST API design, auth flows, validation, and performance tuning with product impact</li>
+                <div class="btn-row">
+                    <button type="button" class="btn btn-default" data-open="contact">Hire me...</button>
+                    <a class="btn" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Resume.pdf</a>
+                    <a class="btn" href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">GitHub</a>
+                    <a class="btn" href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section class="win win-impact" id="win-impact" data-title="perf_monitor.exe" aria-labelledby="t-impact">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-impact">perf_monitor.exe</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise perf_monitor">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise perf_monitor">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close perf_monitor">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <ul class="meters">
+                    <li><span class="m-label">REST routes — monolith split into 8 services</span><strong class="m-val">454</strong><span class="meter"><span style="--v:100%"></span></span></li>
+                    <li><span class="m-label">Hotel booking creation time</span><strong class="m-val">−74%</strong><span class="meter"><span style="--v:74%"></span></span></li>
+                    <li><span class="m-label">Latency on Redis cache hits</span><strong class="m-val">−99%</strong><span class="meter"><span style="--v:99%"></span></span></li>
+                    <li><span class="m-label">DB round trips in cancellations</span><strong class="m-val">−80%</strong><span class="meter"><span style="--v:80%"></span></span></li>
+                    <li><span class="m-label">Visa booking API response time</span><strong class="m-val">−40–50%</strong><span class="meter"><span style="--v:50%"></span></span></li>
+                    <li><span class="m-label">Repos with PII encryption</span><strong class="m-val">12</strong><span class="meter"><span style="--v:100%"></span></span></li>
+                </ul>
+                <p class="status-line">Hotel v1 → v3 supplier migration: 100% of bookings moved, zero disruption.</p>
+            </div>
+        </section>
+
+        <!-- CAREER -->
+        <section class="win win-career" id="win-career" data-title="career.log — Notepad" aria-labelledby="t-career">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-career">career.log — Notepad</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise career.log">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise career.log">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close career.log">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <div class="inset notepad">
+                    <article class="job">
+                        <p class="job-when">Jul 2025 → present · Mumbai</p>
+                        <h3>Software Engineer @ Vernost</h3>
+                        <ul>
+                            <li>Led the migration of a monolithic Express backend to 8 stateless Node.js services exposing 454 REST routes, with a central DAO layer, Redis caching and a Puppeteer PDF pipeline.</li>
+                            <li>Built the entire Rail line of business single-handedly; led backend for Activities from search and price check to booking and cancellation with refunds.</li>
+                            <li>Led the hotel supplier API migration from v1 to v3 via a parallel versioned route — 100% of the booking flow moved with zero disruption, booking creation ~74% faster.</li>
+                            <li>Built self-service hotel cancellation with automatic wallet refund in one atomic transaction: 80% fewer DB round trips, no double refunds.</li>
+                            <li>Led booking-flow architecture for Visa with BookingBash; API responses 40–50% faster, cache hits up to 99% faster via Redis.</li>
+                            <li>Built loyalty redemption, subscriptions, instalment payments and a slab-based incentive engine; led hotel B2E approvals and multi-supplier aggregation.</li>
+                            <li>Modularised AngularJS frontends for IndiGo, BookYourVoyage and Akasa; code reviews and KT sessions for the team.</li>
                         </ul>
                     </article>
+                    <article class="job">
+                        <p class="job-when">Mar 2023 → May 2025 · Mumbai</p>
+                        <h3>Software Engineer @ iorta Technology Solutions</h3>
+                        <ul>
+                            <li>Built an AWS Lambda + CloudFormation Dynamic Form Builder and claim workflows for Tata AIG, deployed via Docker.</li>
+                            <li>Node.js and MongoDB services for ETLI (auth, validation, file handling, Excel automation) and NestJS modules including the CreditX Quality Check Module.</li>
+                            <li>Integrated Kafka, Zookeeper, Sentry and Pino logging across ETLI, Aviva, Phillife and Pramerica.</li>
+                        </ul>
+                    </article>
+                    <article class="job">
+                        <p class="job-when">May 2021 → Oct 2022 · Pune &amp; Mumbai</p>
+                        <h3>Software Engineer @ Tata Consultancy Services</h3>
+                        <ul>
+                            <li>Node.js, Express and MongoDB backend for an internal management system; C# simulation tool for Nissan AutoTest automation.</li>
+                            <li>OCR automation with Python and PyTesseract.</li>
+                        </ul>
+                    </article>
+                    <article class="job">
+                        <p class="job-when">2021</p>
+                        <h3>B.Sc. Computer Science @ University of Mumbai</h3>
+                    </article>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="section" id="experience">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Experience</p>
-                    <h2>Where I have built, shipped, and improved things</h2>
-                    <p class="section-intro">
-                        My best work usually sits between system design, delivery speed, and product
-                        impact.
-                    </p>
+        <!-- SKILLS -->
+        <section class="win win-skills" id="win-skills" data-title="Control Panel — Skills" aria-labelledby="t-skills">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-skills">Control Panel — Skills</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Skills">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise Skills">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Skills">×</button>
                 </div>
+            </header>
+            <div class="win-body">
+                <div class="skill-grid">
+                    <fieldset><legend>Backend</legend><p>Node.js · NestJS · Express.js · Fastify · TypeScript · REST APIs · Microservices · Event-driven architecture · Kafka · Redis</p></fieldset>
+                    <fieldset><legend>Frontend</legend><p>AngularJS · React.js · Next.js · React Native · Tailwind CSS</p></fieldset>
+                    <fieldset><legend>Data &amp; Cloud</legend><p>PostgreSQL · MongoDB · Drizzle ORM · Mongoose · Supabase · pgvector · AWS Lambda · CloudFormation · Docker · PM2</p></fieldset>
+                    <fieldset><legend>Security &amp; Quality</legend><p>AES · HMAC · Blind indexing · JWT · PII encryption · OWASP · Row-Level Security · Vitest · Jest · Property-based testing</p></fieldset>
+                    <fieldset><legend>AI</legend><p>Claude Code · LLM integration (Gemini, Groq, OpenRouter) · RAG · Embeddings</p></fieldset>
+                    <fieldset><legend>Languages</legend><p>JavaScript · TypeScript · Python · C#</p></fieldset>
+                </div>
+            </div>
+        </section>
 
-                <div class="timeline">
-                    <article class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <p class="timeline-date">Jul 2025 - Present</p>
-                            <span class="timeline-location">Mumbai, Maharashtra, India / On-site</span>
-                        </div>
-                        <div class="timeline-card">
-                            <h3>Software Engineer <span>/ Vernost</span></h3>
-                            <p>
-                                Shipping travel products where performance, supplier integrations,
-                                and booking reliability directly shape the user experience.
-                            </p>
-                            <div class="experience-grid">
-                                <article class="experience-block">
-                                    <p class="experience-label">Impact</p>
-                                    <ul class="detail-list">
-                                        <li>Improved API performance by 40 to 50 percent on first hits and up to 99 percent on cache hits using Redis.</li>
-                                        <li>Contributed to technical decisions that improved scalability, performance, and booking UX.</li>
-                                    </ul>
-                                </article>
-                                <article class="experience-block">
-                                    <p class="experience-label">What I Built</p>
-                                    <ul class="detail-list">
-                                        <li>Led backend development for the Visa booking flow in partnership with BookingBash.</li>
-                                        <li>Integrated multiple travel suppliers and built room-wise hotel booking flows for Tripbutter microservices.</li>
-                                        <li>Worked on BookYourVoyage and IndiGo frontend flows in AngularJS to reduce repetition and improve modularity.</li>
-                                    </ul>
-                                </article>
-                            </div>
-                            <ul class="detail-list experience-mobile-points">
-                                <li>Led the Visa booking backend and key travel booking flows.</li>
-                                <li>Integrated supplier APIs for real-time bookings.</li>
-                                <li>Improved API speed by up to 99 percent on cache hits with Redis.</li>
-                            </ul>
-                            <div class="tag-row experience-stack">
-                                <span>Node.js</span>
-                                <span>NestJS</span>
-                                <span>AngularJS</span>
-                                <span>React</span>
-                                <span>MongoDB</span>
-                                <span>AWS</span>
-                                <span>Redis</span>
-                            </div>
-                        </div>
-                    </article>
+        <!-- DEFENDER -->
+        <section class="win win-defender" id="win-defender" data-title="defender.log" aria-labelledby="t-defender">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-defender">defender.log</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise defender.log">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise defender.log">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close defender.log">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <p class="shield">System protected</p>
+                <div class="inset log">
+                    <p><b>[FIXED]</b> User-enumeration flaw</p>
+                    <p><b>[FIXED]</b> HMAC timing flaw</p>
+                    <p><b>[FIXED]</b> NoSQL injection</p>
+                    <p><b>[DEPLOYED]</b> PII encryption across 12 repositories — AES + HMAC blind indexes</p>
+                    <p><b>[BUILT]</b> BBAEO &amp; BBS SSO decryption</p>
+                </div>
+            </div>
+        </section>
 
-                    <article class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <p class="timeline-date">Mar 2023 - Jun 2025</p>
-                            <span class="timeline-location">Mumbai, Maharashtra, India / On-site</span>
-                        </div>
-                        <div class="timeline-card">
-                            <h3>Software Engineer <span>/ iorta Technology Solutions</span></h3>
-                            <p>
-                                Worked across backend services, integrations, analytics, and internal
-                                tooling with strong ownership across multiple products.
-                            </p>
-                            <div class="experience-grid">
-                                <article class="experience-block">
-                                    <p class="experience-label">Impact</p>
-                                    <ul class="detail-list">
-                                        <li>Automated master record creation from Excel sheets, improving accuracy and reducing manual effort.</li>
-                                        <li>Added Sentry and analytics reporting for stronger visibility into product behavior.</li>
-                                    </ul>
-                                </article>
-                                <article class="experience-block">
-                                    <p class="experience-label">What I Built</p>
-                                    <ul class="detail-list">
-                                        <li>Built scalable Node.js and Express services, auth flows, validation APIs, and file handling flows.</li>
-                                        <li>Implemented wrapper APIs for third-party services and contributed to ETLI&apos;s microservices architecture.</li>
-                                        <li>Worked on a NestJS loan quality-check module and an AWS Lambda plus CloudFormation form builder.</li>
-                                    </ul>
-                                </article>
-                            </div>
-                            <ul class="detail-list experience-mobile-points">
-                                <li>Built scalable backend services and wrapper APIs.</li>
-                                <li>Automated Excel-based record creation to reduce manual work.</li>
-                                <li>Contributed to microservices, NestJS lending flows, and AWS form-builder systems.</li>
-                            </ul>
-                            <div class="tag-row experience-stack">
-                                <span>Node.js</span>
-                                <span>Express.js</span>
-                                <span>NestJS</span>
-                                <span>MongoDB</span>
-                                <span>AWS Lambda</span>
-                                <span>CloudFormation</span>
-                                <span>Sentry</span>
-                            </div>
-                        </div>
-                    </article>
+        <!-- PROJECTS FOLDER -->
+        <section class="win win-projects" id="win-projects" data-title="C:\Projects" aria-labelledby="t-projects">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-projects">C:\Projects</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Projects">_</button>
+                    <button type="button" class="wc" data-act="max" aria-label="Maximise Projects">□</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Projects">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <div class="inset folder">
+                    <button type="button" class="fico" data-open="p-victor"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="26" rx="2" fill="#000080" stroke="#000" stroke-width="2"/><circle cx="14" cy="18" r="3" fill="#7cf"/><circle cx="26" cy="18" r="3" fill="#7cf"/><path d="M14 25h12" stroke="#7cf" stroke-width="2"/></svg><span>VICTOR</span></button>
+                    <button type="button" class="fico" data-open="p-iazan"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="20" cy="18" r="8" fill="none" stroke="#000080" stroke-width="3"/><path d="M20 13v5l4 3" stroke="#000080" stroke-width="2" fill="none"/></svg><span>IAzan</span></button>
+                    <button type="button" class="fico" data-open="p-paisa"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="34" height="22" fill="#2e8b57" stroke="#000" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg><span>Paisa</span></button>
+                    <button type="button" class="fico" data-open="p-khul"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="14" width="30" height="22" fill="#ffd84d" stroke="#000" stroke-width="2"/><path d="M12 14V9a8 8 0 0116 0v5" fill="none" stroke="#000" stroke-width="3"/><rect x="18" y="21" width="4" height="8" fill="#000"/></svg><span>khuljasimsim</span></button>
+                    <button type="button" class="fico" data-open="p-chat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 5h26v18H13l-6 6v-6H3z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M15 27h7l6 6v-6h9V12h-6" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg><span>Chatroom</span></button>
+                    <button type="button" class="fico" data-open="p-hms"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M20 11v18M11 20h18" stroke="#c00000" stroke-width="5"/></svg><span>HMS</span></button>
+                    <button type="button" class="fico" data-open="p-old"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 8h14l3 4h19v22H2z" fill="#d9b84a" stroke="#000" stroke-width="2"/></svg><span>Old stuff</span></button>
+                </div>
+                <p class="status-line">7 object(s)</p>
+            </div>
+        </section>
 
-                    <article class="timeline-item reveal">
-                        <div class="timeline-meta">
-                            <p class="timeline-date">May 2021 - Oct 2022</p>
-                            <span class="timeline-location">Pune District, Maharashtra, India / On-site</span>
-                        </div>
-                        <div class="timeline-card">
-                            <h3>Software Engineer <span>/ Tata Consultancy Services</span></h3>
-                            <p>
-                                Started with fast-paced training builds and moved into Nissan
-                                tooling where backend development, automation, OCR, and testing came
-                                together in a hands-on engineering environment.
-                            </p>
-                            <div class="experience-grid">
-                                <article class="experience-block">
-                                    <p class="experience-label">Impact</p>
-                                    <ul class="detail-list">
-                                        <li>Improved testing efficiency with an Android simulation tool and end-to-end execution work for Nissan AutoTest.</li>
-                                        <li>Used OCR with Python and PyTesseract to improve UI element detection from HMI screenshots.</li>
-                                    </ul>
-                                </article>
-                                <article class="experience-block">
-                                    <p class="experience-label">What I Built</p>
-                                    <ul class="detail-list">
-                                        <li>Built training projects including a multi-room chat app, a Yelpcamp-style web app, and an NLP sentiment analysis app.</li>
-                                        <li>Worked as a backend developer on an internal management application using Node.js, Express, and MongoDB.</li>
-                                    </ul>
-                                </article>
-                            </div>
-                            <ul class="detail-list experience-mobile-points">
-                                <li>Built training apps across chat, web, and NLP projects.</li>
-                                <li>Worked on Node.js backend development for internal tooling.</li>
-                                <li>Improved Nissan testing workflows with automation and OCR.</li>
-                            </ul>
-                            <div class="tag-row experience-stack">
-                                <span>Node.js</span>
-                                <span>Express.js</span>
-                                <span>MongoDB</span>
-                                <span>C#</span>
-                                <span>Python</span>
-                                <span>Socket.io</span>
-                                <span>OCR</span>
-                            </div>
-                        </div>
-                    </article>
+        <!-- PROJECT: VICTOR -->
+        <section class="win win-proj" id="win-p-victor" data-title="VICTOR" aria-labelledby="t-p-victor">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-victor">VICTOR</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise VICTOR">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close VICTOR">×</button>
                 </div>
-            </section>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag tag-wip">● In progress</p>
+                    <h3>VICTOR — personal AI assistant</h3>
+                    <p>A NestJS + Next.js app with a multi-provider LLM router, circuit breakers, SSE streaming and pgvector semantic memory.</p>
+                    <p class="stack">NestJS · Next.js · Supabase · pgvector · SSE · TypeScript</p>
+                </div>
+                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/victor" target="_blank" rel="noreferrer">View code ↗</a></div>
+            </div>
+        </section>
 
-            <section class="section" id="skills">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Skills</p>
-                    <h2>My stack, my comfort zone, and the tools I lean on</h2>
-                    <p class="section-intro">
-                        I like tools that help teams move fast without making the codebase messy
-                        later.
-                    </p>
+        <!-- PROJECT: IAZAN -->
+        <section class="win win-proj" id="win-p-iazan" data-title="IAzan" aria-labelledby="t-p-iazan">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-iazan">IAzan</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise IAzan">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close IAzan">×</button>
                 </div>
-                <div class="skills-grid">
-                    <article class="panel reveal">
-                        <h3><span class="mini-icon" aria-hidden="true">B</span>Backend</h3>
-                        <div class="tag-row">
-                            <span>Node.js</span>
-                            <span>NestJS</span>
-                            <span>Express.js</span>
-                            <span>REST APIs</span>
-                            <span>Microservices</span>
-                            <span>Redis</span>
-                            <span>Mongoose ODM</span>
-                        </div>
-                    </article>
-                    <article class="panel reveal">
-                        <h3><span class="mini-icon" aria-hidden="true">F</span>Frontend</h3>
-                        <div class="tag-row">
-                            <span>AngularJS</span>
-                            <span>React</span>
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>Responsive UI</span>
-                            <span>React Native</span>
-                        </div>
-                    </article>
-                    <article class="panel reveal">
-                        <h3><span class="mini-icon" aria-hidden="true">C</span>Data &amp; Cloud</h3>
-                        <div class="tag-row">
-                            <span>MongoDB</span>
-                            <span>AWS</span>
-                            <span>AWS Lambda</span>
-                            <span>AWS CloudFormation</span>
-                            <span>Docker</span>
-                            <span>Supplier APIs</span>
-                            <span>Caching</span>
-                        </div>
-                    </article>
-                    <article class="panel reveal">
-                        <h3><span class="mini-icon" aria-hidden="true">P</span>Engineering Practices</h3>
-                        <div class="tag-row">
-                            <span>Performance Optimization</span>
-                            <span>System Design</span>
-                            <span>Error Tracking</span>
-                            <span>Authentication</span>
-                            <span>Data Validation</span>
-                            <span>Automation</span>
-                            <span>Problem Solving</span>
-                        </div>
-                    </article>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag tag-live">● Live</p>
+                    <h3>IAzan — Islamic web app</h3>
+                    <p>Prayer times, Quranic content, calendar events and daily dhikr in one calm, focused product. A React Native companion app is in progress.</p>
+                    <p class="stack">Web app · React Native (mobile) · Customisable UI</p>
                 </div>
-            </section>
+                <div class="btn-row"><a class="btn btn-default" href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">Open i-azan.vercel.app ↗</a></div>
+            </div>
+        </section>
 
-            <section class="section" id="projects">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Projects</p>
-                    <h2>Projects that show how I like to build</h2>
-                    <p class="section-intro">
-                        I like products that feel focused, readable, and dependable.
-                    </p>
+        <!-- PROJECT: PAISA -->
+        <section class="win win-proj" id="win-p-paisa" data-title="Paisa" aria-labelledby="t-p-paisa">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-paisa">Paisa</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Paisa">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Paisa">×</button>
                 </div>
-                <div class="projects-grid">
-                    <article class="project-card featured reveal">
-                        <div class="project-visual visual-azan" aria-hidden="true">
-                            <span>Prayer Times</span>
-                            <span>Quran</span>
-                            <span>Dhikr</span>
-                            <span>Calendar</span>
-                        </div>
-                        <div class="project-meta">
-                            <span class="project-badge">Live Product</span>
-                            <span class="project-note">Calm, focused UI</span>
-                        </div>
-                        <h3>IAzan</h3>
-                        <p>
-                            A focused Islamic web experience that brings together prayer times,
-                            Quranic content, calendar events, and daily dhikr in one calm product.
-                        </p>
-                        <p class="project-impact">Designed to feel clean, calm, and trustworthy for daily use.</p>
-                        <div class="project-links">
-                            <a href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">Live Site</a>
-                        </div>
-                        <div class="tag-row">
-                            <span>Web App</span>
-                            <span>Islamic Tools</span>
-                            <span>Customizable UI</span>
-                        </div>
-                    </article>
-                    <article class="project-card reveal">
-                        <div class="project-visual visual-sentiment" aria-hidden="true">
-                            <span>Positive</span>
-                            <span>Neutral</span>
-                            <span>Negative</span>
-                        </div>
-                        <div class="project-meta">
-                            <span class="project-badge">Training Project</span>
-                            <span class="project-note">NLP exploration</span>
-                        </div>
-                        <h3>Sentiment Analysis App</h3>
-                        <p>
-                            A Python and NLP project built to explore how language can be analyzed,
-                            classified, and turned into something people can try through a simple UI.
-                        </p>
-                        <p class="project-impact">A learning project shaped into something practical and usable.</p>
-                        <div class="tag-row">
-                            <span>Python</span>
-                            <span>NLP</span>
-                            <span>Machine Learning</span>
-                            <span>Training Project</span>
-                        </div>
-                    </article>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag">● Private repo</p>
+                    <h3>Paisa — expense manager</h3>
+                    <p>A full-stack expense app with JWT auth, income/expense/card-bill/SIP tracking, a calendar view, budgets and predictive analytics. Recurring daily and monthly entries are generated lazily — no cron jobs needed.</p>
+                    <p class="stack">Node.js · Express · MongoDB · Mongoose · JWT · fast-check</p>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="section" id="in-progress">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">In Progress</p>
-                    <h2>Ideas I am actively turning into products</h2>
-                    <p class="section-intro">
-                        These projects let me explore interaction, product feel, and engineering at
-                        the same time.
-                    </p>
+        <!-- PROJECT: KHULJASIMSIM -->
+        <section class="win win-proj" id="win-p-khul" data-title="khuljasimsim" aria-labelledby="t-p-khul">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-khul">khuljasimsim</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise khuljasimsim">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close khuljasimsim">×</button>
                 </div>
-                <div class="projects-grid">
-                    <article class="project-card reveal">
-                        <div class="project-visual visual-chatroom" aria-hidden="true">
-                            <span>Rooms</span>
-                            <span>Instant messages</span>
-                            <span>Presence</span>
-                        </div>
-                        <div class="project-meta">
-                            <span class="project-badge">In Progress</span>
-                            <span class="project-note">Real-time messaging</span>
-                        </div>
-                        <h3>Chatroom</h3>
-                        <p>
-                            A real-time messaging product built with Node.js, Express, MongoDB, and
-                            Socket.io, focused on smooth room-based conversations and a polished
-                            responsive experience.
-                        </p>
-                        <p class="project-impact">Built around quick feedback and simple, smooth interaction.</p>
-                        <div class="tag-row">
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                            <span>MongoDB</span>
-                            <span>Socket.io</span>
-                        </div>
-                    </article>
-                    <article class="project-card reveal">
-                        <div class="project-visual visual-mobile" aria-hidden="true">
-                            <span>React Native</span>
-                            <span>Notifications</span>
-                            <span>Daily use</span>
-                        </div>
-                        <div class="project-meta">
-                            <span class="project-badge">In Progress</span>
-                            <span class="project-note">Mobile companion app</span>
-                        </div>
-                        <h3>IAzan Mobile</h3>
-                        <p>
-                            The mobile extension of IAzan, built in React Native to bring prayer
-                            times, dhikr, calendar features, and notifications into a smoother mobile
-                            experience.
-                        </p>
-                        <p class="project-impact">A mobile version focused on carrying the same calm product feel.</p>
-                        <div class="tag-row">
-                            <span>React Native</span>
-                            <span>Notifications</span>
-                            <span>Android</span>
-                            <span>iOS</span>
-                        </div>
-                    </article>
-                    <article class="project-card reveal">
-                        <div class="project-visual visual-music" aria-hidden="true">
-                            <span>Streaming</span>
-                            <span>Discovery</span>
-                            <span>Playlists</span>
-                        </div>
-                        <div class="project-meta">
-                            <span class="project-badge">In Progress</span>
-                            <span class="project-note">Music platform build</span>
-                        </div>
-                        <h3>Skymusic</h3>
-                        <p>
-                            A music platform in the making with a Node.js and Express backend and a
-                            React Native app, built around streaming, discovery, playlists, and
-                            sticky mobile UX.
-                        </p>
-                        <p class="project-impact">A space to combine streaming logic with a more immersive app experience.</p>
-                        <div class="tag-row">
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                            <span>React Native</span>
-                            <span>Redis</span>
-                            <span>Docker</span>
-                        </div>
-                    </article>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag">● Private repo</p>
+                    <h3>khuljasimsim — sell digital content</h3>
+                    <p>A Gumroad-lite SaaS for selling and delivering digital content: Razorpay checkout, file uploads and email delivery, with Jest and property-based tests.</p>
+                    <p class="stack">Node.js · Express · MongoDB · Razorpay · Nodemailer · Jest</p>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="section contact-section" id="contact">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Contact</p>
-                    <h2>Have a product to build or a backend to fix?</h2>
-                    <p class="section-intro">
-                        I like working on products where speed, architecture, and UX all have to
-                        work together.
-                    </p>
+        <!-- PROJECT: CHATROOM -->
+        <section class="win win-proj" id="win-p-chat" data-title="Chatroom" aria-labelledby="t-p-chat">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-chat">Chatroom</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Chatroom">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Chatroom">×</button>
                 </div>
-                <div class="content-grid two-column">
-                    <article class="panel contact-card reveal">
-                        <p class="contact-kicker">Let&apos;s build something sturdy</p>
-                        <p>
-                            I am always up for backend, full-stack, and product engineering work
-                            where booking flows, integrations, performance, and maintainability all
-                            matter.
-                        </p>
-                        <p>
-                            The fastest way to reach me is at
-                            <a href="mailto:sherishaikh2611@gmail.com">sherishaikh2611@gmail.com</a>.
-                        </p>
-                        <div class="contact-actions">
-                            <a class="button button-primary" href="mailto:sherishaikh2611@gmail.com">Start a Conversation</a>
-                            <a
-                                class="button button-secondary"
-                                href="https://www.linkedin.com/in/shaheryar-shaikh-0391451a4/"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                Connect on LinkedIn
-                            </a>
-                        </div>
-                    </article>
-                    <article class="panel contact-links reveal">
-                        <a href="mailto:sherishaikh2611@gmail.com">
-                            <span class="contact-link-label"><span class="mini-icon" aria-hidden="true">E</span>Email</span>
-                            <small>sherishaikh2611@gmail.com</small>
-                        </a>
-                        <a href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">
-                            <span class="contact-link-label"><span class="mini-icon" aria-hidden="true">G</span>GitHub</span>
-                            <small>github.com/shaheryarshaikh1011</small>
-                        </a>
-                        <a href="https://www.linkedin.com/in/shaheryar-shaikh-0391451a4/" target="_blank" rel="noreferrer">
-                            <span class="contact-link-label"><span class="mini-icon" aria-hidden="true">L</span>LinkedIn</span>
-                            <small>Professional profile and updates</small>
-                        </a>
-                        <a href="https://dev.to/shaheryarshaikh1011" target="_blank" rel="noreferrer">
-                            <span class="contact-link-label"><span class="mini-icon" aria-hidden="true">D</span>DEV</span>
-                            <small>Writing and technical notes</small>
-                        </a>
-                        <a href="https://www.instagram.com/starkastic.af/" target="_blank" rel="noreferrer">
-                            <span class="contact-link-label"><span class="mini-icon" aria-hidden="true">I</span>Instagram</span>
-                            <small>Personal presence and side updates</small>
-                        </a>
-                    </article>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag">● Private repo</p>
+                    <h3>Chatroom — anonymous real-time chat</h3>
+                    <p>An anonymous, subscription-based chatroom with real-time rooms over Socket.io, JWT auth and MongoDB persistence.</p>
+                    <p class="stack">Node.js · Express · Socket.io · MongoDB · JWT · bcrypt</p>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
 
-        <footer class="footer">
-            <p>Built by Shaheryar Shaikh for teams that care about strong products and stronger engineering.</p>
-        </footer>
+        <!-- PROJECT: HMS -->
+        <section class="win win-proj" id="win-p-hms" data-title="HMS" aria-labelledby="t-p-hms">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-hms">HMS</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise HMS">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close HMS">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag">● Open source</p>
+                    <h3>HMS — hospital management system</h3>
+                    <p>A web app with separate admin and receptionist panels to keep and manage records of patients, doctors and appointments.</p>
+                    <p class="stack">Node.js · Express · EJS · Passport · MongoDB · SendGrid</p>
+                </div>
+                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/hms" target="_blank" rel="noreferrer">View code ↗</a></div>
+            </div>
+        </section>
+
+        <!-- OLD STUFF FOLDER -->
+        <section class="win win-proj" id="win-p-old" data-title="C:\Projects\Old stuff" aria-labelledby="t-p-old">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-p-old">C:\Projects\Old stuff</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Old stuff">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Old stuff">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <p class="tag">● Open source · 2023</p>
+                    <h3>MiniMafiaWars</h3>
+                    <p>A text-based game that runs in the terminal: earn money, buy weapons and food, manage your health and inventory.</p>
+                    <p class="stack">Node.js · readline</p>
+                </div>
+                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/MiniMafiaWars" target="_blank" rel="noreferrer">View code ↗</a></div>
+            </div>
+        </section>
+
+        <!-- RESUME -->
+        <section class="win win-resume" id="win-resume" data-title="Resume.pdf" aria-labelledby="t-resume">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-resume">Resume.pdf</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise Resume">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close Resume">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <div class="inset proj">
+                    <h3>Shaheryar_Shaikh_Resume.pdf</h3>
+                    <p>1 page · Updated October 2026 · 50 KB</p>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn-default" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download</a>
+                    <a class="btn" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="win win-contact" id="win-contact" data-title="New Message" aria-labelledby="t-contact">
+            <header class="win-bar">
+                <h2 class="win-title" id="t-contact">New Message</h2>
+                <div class="win-ctrls">
+                    <button type="button" class="wc" data-act="min" aria-label="Minimise New Message">_</button>
+                    <button type="button" class="wc" data-act="close" aria-label="Close New Message">×</button>
+                </div>
+            </header>
+            <div class="win-body">
+                <form class="mail" id="mail-form" action="mailto:sherishaikh2611@gmail.com" method="post" enctype="text/plain">
+                    <label class="field"><span>To:</span><input type="text" value="sherishaikh2611@gmail.com" readonly></label>
+                    <label class="field"><span>Name:</span><input type="text" name="name" id="mail-name" autocomplete="name" required></label>
+                    <label class="field"><span>Subject:</span><input type="text" name="subject" id="mail-subject" value="Let's work together"></label>
+                    <label class="field field-msg"><span class="sr-only">Message</span><textarea name="message" id="mail-msg" rows="6" placeholder="Hi Shaheryar, ..." required></textarea></label>
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-default">Send</button>
+                        <a class="btn" href="mailto:sherishaikh2611@gmail.com">Open mail app</a>
+                    </div>
+                    <p class="status-line">Send opens your email app with this message ready to go.</p>
+                </form>
+            </div>
+        </section>
 
     </div>
+</div>
 
-    <script>
-        const progressBar = document.querySelector(".scroll-progress-bar");
-        const sections = Array.from(document.querySelectorAll("main section[id]"));
-        const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-        const revealItems = Array.from(document.querySelectorAll(".reveal"));
-        const topbar = document.querySelector(".topbar");
-        const navToggle = document.querySelector(".nav-toggle");
-        const navPanel = document.querySelector(".nav-panel");
-        const hashLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const mobileMenuQuery = window.matchMedia("(max-width: 720px)");
-        const lastSection = sections[sections.length - 1];
-        let activeSectionId = "";
-        let ticking = false;
+<!-- ============ START MENU ============ -->
+<div class="startmenu" id="startmenu" hidden>
+    <div class="startmenu-side"><span>Shaheryar<b>OS</b></span></div>
+    <ul>
+        <li><button type="button" data-open="about">Shaheryar.exe</button></li>
+        <li><button type="button" data-open="impact">Impact</button></li>
+        <li><button type="button" data-open="career">Career.log</button></li>
+        <li><button type="button" data-open="projects">Projects</button></li>
+        <li><button type="button" data-open="skills">Skills</button></li>
+        <li><button type="button" data-open="defender">Defender</button></li>
+        <li><button type="button" data-open="contact">Mail me</button></li>
+        <li class="sep"><a href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download resume</a></li>
+        <li><button type="button" id="shutdown-btn">Shut down...</button></li>
+    </ul>
+</div>
 
-        const getHeaderOffset = () => {
-            const styles = getComputedStyle(document.documentElement);
-            const isMobile = window.innerWidth <= 720;
-            const cssVar = isMobile ? "--header-offset-mobile" : "--header-offset-desktop";
-            const fallback = isMobile ? 96 : 122;
-            const cssOffset = parseFloat(styles.getPropertyValue(cssVar)) || fallback;
-            const headerHeight = topbar ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
-            return Math.max(cssOffset, headerHeight + (isMobile ? 24 : 28));
-        };
+<!-- ============ TASKBAR ============ -->
+<footer class="taskbar">
+    <button type="button" class="btn start" id="start" aria-haspopup="true" aria-expanded="false" aria-controls="startmenu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#f00"/><rect x="9" y="1" width="6" height="6" fill="#0a0"/><rect x="1" y="9" width="6" height="6" fill="#00f"/><rect x="9" y="9" width="6" height="6" fill="#fc0"/></svg>
+        Start
+    </button>
+    <div class="tasks" id="tasks"></div>
+    <div class="tray">
+        <button type="button" class="tray-btn" id="sound" aria-pressed="false" aria-label="Turn sound on">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#000"/><path id="sound-waves" d="M11 5c1.5 1.5 1.5 4.5 0 6M13 3c2.5 2.5 2.5 7.5 0 10" fill="none" stroke="#000" stroke-width="1.5"/><path id="sound-x" d="M11 6l4 4M15 6l-4 4" stroke="#c00" stroke-width="1.5"/></svg>
+        </button>
+        <span class="clock" id="clock">Mumbai</span>
+    </div>
+</footer>
 
-        const setMenuOpen = (isOpen) => {
-            if (!topbar || !navToggle || !navPanel) {
-                return;
-            }
-
-            topbar.classList.toggle("is-open", isOpen);
-            navToggle.setAttribute("aria-expanded", String(isOpen));
-            navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-            document.body.classList.toggle("nav-open", isOpen && mobileMenuQuery.matches);
-        };
-
-        const closeMenu = () => setMenuOpen(false);
-
-        const setActiveLink = (id) => {
-            if (!id) {
-                return;
-            }
-
-            activeSectionId = id;
-
-            navLinks.forEach((link) => {
-                const isActive = link.getAttribute("href") === "#" + id;
-                link.classList.toggle("is-active", isActive);
-
-                if (isActive) {
-                    link.setAttribute("aria-current", "location");
-                } else {
-                    link.removeAttribute("aria-current");
-                }
-            });
-        };
-
-        const updateActiveSection = () => {
-            if (!sections.length) {
-                return;
-            }
-
-            const scrollPosition = window.scrollY + getHeaderOffset() + 24;
-            let currentSectionId = sections[0].id;
-
-            sections.forEach((section) => {
-                if (scrollPosition >= section.offsetTop) {
-                    currentSectionId = section.id;
-                }
-            });
-
-            if (lastSection && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-                currentSectionId = lastSection.id;
-            }
-
-            if (currentSectionId !== activeSectionId) {
-                setActiveLink(currentSectionId);
-            }
-        };
-
-        const updateProgress = () => {
-            const scrollTop = window.scrollY;
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
-
-            if (progressBar) {
-                progressBar.style.width = progress + "%";
-            }
-
-            updateActiveSection();
-        };
-
-        const syncViewportState = () => {
-            if (ticking) {
-                return;
-            }
-
-            ticking = true;
-            window.requestAnimationFrame(() => {
-                updateProgress();
-                ticking = false;
-            });
-        };
-
-        const navigateToSection = (id, { behavior = "smooth", updateHash = true, replaceHash = false } = {}) => {
-            const target = document.getElementById(id);
-            if (!target) {
-                return;
-            }
-
-            const scrollBehavior = prefersReducedMotion.matches ? "auto" : behavior;
-            const targetY = Math.max(target.getBoundingClientRect().top + window.scrollY - getHeaderOffset(), 0);
-
-            setActiveLink(id);
-            closeMenu();
-            window.scrollTo({ top: targetY, behavior: scrollBehavior });
-
-            if (updateHash) {
-                const nextHash = "#" + id;
-                if (replaceHash || window.location.hash !== nextHash) {
-                    history[replaceHash ? "replaceState" : "pushState"](null, "", nextHash);
-                }
-            }
-        };
-
-        hashLinks.forEach((link) => {
-            link.addEventListener("click", (event) => {
-                const href = link.getAttribute("href");
-                const targetId = href ? href.slice(1) : "";
-
-                if (!targetId || !document.getElementById(targetId)) {
-                    return;
-                }
-
-                event.preventDefault();
-                navigateToSection(targetId, { replaceHash: window.location.hash === "#" + targetId });
-            });
-        });
-
-        if ("IntersectionObserver" in window) {
-            const revealObserver = new IntersectionObserver(
-                (entries, observer) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("is-visible");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                {
-                    threshold: 0.14
-                }
-            );
-
-            revealItems.forEach((item, index) => {
-                item.style.setProperty("--reveal-delay", index * 60 + "ms");
-                revealObserver.observe(item);
-            });
-        } else {
-            revealItems.forEach((item) => item.classList.add("is-visible"));
-        }
-
-        if (navToggle && navPanel) {
-            navToggle.addEventListener("click", () => {
-                setMenuOpen(!topbar.classList.contains("is-open"));
-            });
-
-            navPanel.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => {
-                    if (mobileMenuQuery.matches) {
-                        closeMenu();
-                    }
-                });
-            });
-
-            document.addEventListener("click", (event) => {
-                if (!mobileMenuQuery.matches || !topbar.classList.contains("is-open")) {
-                    return;
-                }
-
-                if (!topbar.contains(event.target)) {
-                    closeMenu();
-                }
-            });
-
-            document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape") {
-                    closeMenu();
-                }
-            });
-        }
-
-        if (window.location.hash) {
-            const initialId = decodeURIComponent(window.location.hash.slice(1));
-            if (document.getElementById(initialId)) {
-                navigateToSection(initialId, { behavior: "auto", updateHash: false });
-            }
-        } else {
-            setActiveLink("home");
-        }
-
-        updateProgress();
-
-        window.addEventListener("scroll", syncViewportState, { passive: true });
-        window.addEventListener("resize", () => {
-            if (!mobileMenuQuery.matches) {
-                closeMenu();
-            }
-            syncViewportState();
-        });
-        window.addEventListener("hashchange", () => {
-            const nextId = decodeURIComponent(window.location.hash.slice(1));
-
-            if (nextId && document.getElementById(nextId)) {
-                navigateToSection(nextId, { behavior: "auto", updateHash: false });
-            } else {
-                syncViewportState();
-            }
-        });
-    </script>
+<script src="assets/js/os.js"></script>
 </body>
 </html>
