@@ -3,122 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#008080">
+    <meta name="theme-color" content="#3a4fb8">
     <title>Shaheryar Shaikh — Full-Stack Engineer (Backend-Focused)</title>
     <meta name="description" content="Shaheryar Shaikh is a backend-focused full-stack engineer in Mumbai with ~5 years building scalable APIs and microservices across travel, insurance and fintech with Node.js, NestJS, Redis and AWS.">
     <meta name="author" content="Shaheryar Shaikh">
     <meta property="og:title" content="Shaheryar Shaikh — Full-Stack Engineer (Backend-Focused)">
-    <meta property="og:description" content="454 REST routes, 8 services, ~74% faster hotel bookings. Boot up Shaheryar OS to see the rest.">
+    <meta property="og:description" content="454 REST routes, 8 services, ~74% faster hotel bookings. Open the desktop to see the rest.">
     <meta property="og:image" content="assets/img/shaheryar.jpg">
     <meta property="og:type" content="website">
-    <link rel="icon" href="assets/img/shaheryar-pixel.png" type="image/png">
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/os.css">
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
 
-<!-- ============ BOOT SCREEN ============ -->
+<!-- ============ BOOT ============ -->
 <div id="boot" class="boot" aria-hidden="true">
-    <div class="boot-bios" id="boot-bios"></div>
-    <div class="boot-logo" id="boot-logo">
-        <p class="boot-name">Shaheryar <span>OS</span></p>
-        <p class="boot-ver">Backend Edition · v5.0</p>
-        <div class="boot-progress"><span id="boot-bar"></span></div>
-    </div>
-    <p class="boot-skip">Press any key or tap to skip</p>
+    <img src="assets/img/magician-logo.jpg" alt="" class="boot-logo" width="112" height="112">
+    <div class="boot-bar"><span id="boot-bar"></span></div>
 </div>
 
-<!-- ============ SHUT DOWN SCREEN ============ -->
+<!-- ============ SHUT DOWN ============ -->
 <div id="shutdown" class="shutdown" hidden>
-    <p>It's now safe to close this tab.</p>
-    <button type="button" class="btn" id="restart">Restart Shaheryar OS</button>
+    <img src="assets/img/magician-logo.jpg" alt="" width="72" height="72">
+    <p>Shaheryar OS has shut down.</p>
+    <button type="button" class="pill pill-primary" id="restart">Start up again</button>
 </div>
 
-<div class="desktop" id="desktop">
-
-    <!-- ============ DESKTOP ICONS ============ -->
-    <nav class="icons" aria-label="Desktop">
-        <button type="button" class="ico" data-open="about">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="5" y="3" width="38" height="26" fill="#c0c0c0" stroke="#000" stroke-width="2"/><rect x="9" y="7" width="30" height="18" fill="#000080"/><path d="M14 13h4M14 17h12" stroke="#fff" stroke-width="2"/><rect x="15" y="31" width="18" height="6" fill="#c0c0c0" stroke="#000" stroke-width="2"/></svg>
-            <span>Shaheryar.exe</span>
-        </button>
-        <button type="button" class="ico" data-open="impact">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="4" width="42" height="32" fill="#fff" stroke="#000" stroke-width="2"/><path d="M8 30l9-10 7 5 15-15" fill="none" stroke="#000080" stroke-width="3"/></svg>
-            <span>Impact</span>
-        </button>
-        <button type="button" class="ico" data-open="career">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="9" y="2" width="30" height="36" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 10h20M14 16h20M14 22h20M14 28h12" stroke="#000080" stroke-width="2"/></svg>
-            <span>Career.log</span>
-        </button>
-        <button type="button" class="ico" data-open="projects">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 7h17l4 5h23v26H2z" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg>
-            <span>Projects</span>
-        </button>
-        <button type="button" class="ico" data-open="skills">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="4" width="40" height="32" fill="#c0c0c0" stroke="#000" stroke-width="2"/><path d="M12 12v16M24 12v16M36 12v16" stroke="#000" stroke-width="2"/><rect x="9" y="15" width="6" height="4" fill="#000080"/><rect x="21" y="21" width="6" height="4" fill="#000080"/><rect x="33" y="13" width="6" height="4" fill="#000080"/></svg>
-            <span>Skills</span>
-        </button>
-        <button type="button" class="ico" data-open="defender">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 3l17 6v11c0 9-8 15-17 18C15 35 7 29 7 20V9z" fill="#008000" stroke="#000" stroke-width="2"/><path d="M16 20l6 6 11-12" fill="none" stroke="#fff" stroke-width="3"/></svg>
-            <span>Defender</span>
-        </button>
-        <button type="button" class="ico" data-open="resume">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M10 2h20l8 8v28H10z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M30 2v8h8" fill="none" stroke="#000" stroke-width="2"/><rect x="14" y="22" width="20" height="10" fill="#c00000"/><path d="M17 27h14" stroke="#fff" stroke-width="2"/></svg>
-            <span>Resume.pdf</span>
-        </button>
-        <button type="button" class="ico" data-open="contact">
-            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="7" width="42" height="28" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 7l21 16 21-16" fill="none" stroke="#000" stroke-width="2"/></svg>
-            <span>Mail me</span>
-        </button>
+<!-- ============ MENU BAR ============ -->
+<header class="menubar">
+    <button type="button" class="mb-logo" id="logo-btn" aria-haspopup="true" aria-expanded="false" aria-controls="logo-menu" aria-label="Shaheryar menu">
+        <img src="assets/img/magician-logo.jpg" alt="" width="22" height="22">
+    </button>
+    <span class="mb-app">Shaheryar</span>
+    <nav class="mb-menus" aria-label="Sections">
+        <button type="button" data-open="about">About</button>
+        <button type="button" data-open="impact">Impact</button>
+        <button type="button" data-open="career">Experience</button>
+        <button type="button" data-open="projects">Projects</button>
+        <button type="button" data-open="skills">Skills</button>
+        <button type="button" data-open="security">Security</button>
+        <button type="button" data-open="contact">Contact</button>
     </nav>
+    <div class="mb-right">
+        <button type="button" class="mb-icon" id="sound" aria-pressed="false" aria-label="Turn sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="snd-on" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <span class="mb-clock" id="clock">Mumbai</span>
+        <button type="button" class="mb-icon mb-burger" id="burger" aria-haspopup="true" aria-expanded="false" aria-controls="logo-menu" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+    </div>
+</header>
+
+<!-- ============ LOGO / MOBILE MENU ============ -->
+<div class="menu" id="logo-menu" hidden>
+    <button type="button" data-open="about">About Shaheryar</button>
+    <div class="menu-mobile-only">
+        <button type="button" data-open="impact">Impact</button>
+        <button type="button" data-open="career">Experience</button>
+        <button type="button" data-open="projects">Projects</button>
+        <button type="button" data-open="skills">Skills</button>
+        <button type="button" data-open="security">Security</button>
+        <button type="button" data-open="contact">Contact</button>
+    </div>
+    <hr>
+    <a href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download résumé</a>
+    <a href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <hr>
+    <button type="button" id="shutdown-btn">Shut Down…</button>
+</div>
+
+<main class="desktop" id="desktop">
+
+    <!-- ============ WIDGETS ============ -->
+    <aside class="widgets" aria-label="Widgets">
+        <div class="widget">
+            <p class="w-label">Now</p>
+            <p class="w-big">Building travel tech at Vernost</p>
+            <p class="w-sub">Rail · Activities · Hotels · Visa</p>
+        </div>
+        <div class="widget widget-grid">
+            <div><p class="w-label">DB round trips</p><p class="w-num">−80%</p></div>
+            <div><p class="w-label">PII-safe repos</p><p class="w-num">12</p></div>
+        </div>
+        <a class="widget widget-link" href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">
+            <span><span class="w-live">● LIVE</span><span class="w-big">IAzan</span><span class="w-sub">Prayer times · Quran · dhikr</span></span>
+            <span class="w-arrow" aria-hidden="true">↗</span>
+        </a>
+    </aside>
 
     <!-- ============ WINDOWS ============ -->
     <div class="windows" id="windows">
 
         <!-- ABOUT -->
-        <section class="win win-about" id="win-about" data-title="Shaheryar.exe" aria-labelledby="t-about">
+        <section class="win win-about" id="win-about" data-title="About" aria-labelledby="t-about">
             <header class="win-bar">
-                <h2 class="win-title" id="t-about">Shaheryar.exe</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Shaheryar.exe">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise Shaheryar.exe">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Shaheryar.exe">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close About"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise About"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom About"></button>
                 </div>
+                <h2 class="win-title" id="t-about">About</h2>
             </header>
-            <div class="win-body">
-                <div class="inset about">
-                    <figure class="about-photo">
-                        <img id="photo" src="assets/img/shaheryar-pixel.png" data-pixel="assets/img/shaheryar-pixel.png" data-real="assets/img/shaheryar.jpg" alt="Portrait of Shaheryar Shaikh" width="160" height="160">
-                        <button type="button" class="btn btn-sm" id="enhance" aria-pressed="false">Enhance</button>
-                    </figure>
-                    <div class="about-text">
-                        <p class="prompt">C:\&gt; whoami</p>
-                        <h1>Shaheryar<br>Shaikh</h1>
-                        <p class="role">Full-Stack Engineer (Backend-Focused)</p>
-                        <p>~5 years building scalable APIs and microservices across travel, insurance and fintech. Currently shipping travel tech at Vernost, Mumbai.</p>
+            <div class="about-wrap">
+                <nav class="sidebar" aria-label="Portfolio">
+                    <p class="sb-head">Portfolio</p>
+                    <button type="button" class="is-current" data-open="about">About</button>
+                    <button type="button" data-open="impact">Impact</button>
+                    <button type="button" data-open="career">Experience</button>
+                    <button type="button" data-open="projects">Projects</button>
+                    <button type="button" data-open="skills">Skills</button>
+                    <button type="button" data-open="security">Security</button>
+                    <p class="sb-head">Elsewhere</p>
+                    <a href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                </nav>
+                <div class="win-body about">
+                    <div class="about-head">
+                        <img src="assets/img/shaheryar.jpg" alt="Portrait of Shaheryar Shaikh" width="120" height="120">
+                        <div>
+                            <h1>Shaheryar Shaikh</h1>
+                            <p class="role">Full-Stack Engineer (Backend-Focused) · Vernost, Mumbai</p>
+                        </div>
                     </div>
-                </div>
-                <div class="btn-row">
-                    <button type="button" class="btn btn-default" data-open="contact">Hire me...</button>
-                    <a class="btn" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Resume.pdf</a>
-                    <a class="btn" href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">GitHub</a>
-                    <a class="btn" href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <p class="lede">~5 years building scalable APIs and microservices across travel, insurance and fintech. I split a monolith into 8 services and 454 routes, built a Rail business line end to end, and made hotel bookings ~74% faster.</p>
+                    <div class="tiles">
+                        <div class="tile"><p class="t-label">Booking time</p><p class="t-num">−74%</p></div>
+                        <div class="tile"><p class="t-label">REST routes</p><p class="t-num">454</p></div>
+                        <div class="tile"><p class="t-label">Cache hits</p><p class="t-num">−99%</p></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="pill pill-primary" data-open="contact">Get in touch</button>
+                        <a class="pill" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download résumé</a>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- IMPACT -->
-        <section class="win win-impact" id="win-impact" data-title="perf_monitor.exe" aria-labelledby="t-impact">
+        <section class="win win-impact" id="win-impact" data-title="Impact" aria-labelledby="t-impact">
             <header class="win-bar">
-                <h2 class="win-title" id="t-impact">perf_monitor.exe</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise perf_monitor">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise perf_monitor">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close perf_monitor">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close Impact"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Impact"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Impact"></button>
                 </div>
+                <h2 class="win-title" id="t-impact">Impact</h2>
             </header>
             <div class="win-body">
                 <ul class="meters">
@@ -127,345 +163,241 @@
                     <li><span class="m-label">Latency on Redis cache hits</span><strong class="m-val">−99%</strong><span class="meter"><span style="--v:99%"></span></span></li>
                     <li><span class="m-label">DB round trips in cancellations</span><strong class="m-val">−80%</strong><span class="meter"><span style="--v:80%"></span></span></li>
                     <li><span class="m-label">Visa booking API response time</span><strong class="m-val">−40–50%</strong><span class="meter"><span style="--v:50%"></span></span></li>
-                    <li><span class="m-label">Repos with PII encryption</span><strong class="m-val">12</strong><span class="meter"><span style="--v:100%"></span></span></li>
+                    <li><span class="m-label">Repositories with PII encryption</span><strong class="m-val">12</strong><span class="meter"><span style="--v:100%"></span></span></li>
                 </ul>
-                <p class="status-line">Hotel v1 → v3 supplier migration: 100% of bookings moved, zero disruption.</p>
+                <p class="note">Hotel supplier API v1 → v3: 100% of bookings moved with zero disruption.</p>
             </div>
         </section>
 
         <!-- CAREER -->
-        <section class="win win-career" id="win-career" data-title="career.log — Notepad" aria-labelledby="t-career">
+        <section class="win win-career" id="win-career" data-title="Experience" aria-labelledby="t-career">
             <header class="win-bar">
-                <h2 class="win-title" id="t-career">career.log — Notepad</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise career.log">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise career.log">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close career.log">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close Experience"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Experience"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Experience"></button>
                 </div>
+                <h2 class="win-title" id="t-career">Experience</h2>
             </header>
             <div class="win-body">
-                <div class="inset notepad">
-                    <article class="job">
-                        <p class="job-when">Jul 2025 → present · Mumbai</p>
-                        <h3>Software Engineer @ Vernost</h3>
-                        <ul>
-                            <li>Led the migration of a monolithic Express backend to 8 stateless Node.js services exposing 454 REST routes, with a central DAO layer, Redis caching and a Puppeteer PDF pipeline.</li>
-                            <li>Built the entire Rail line of business single-handedly; led backend for Activities from search and price check to booking and cancellation with refunds.</li>
-                            <li>Led the hotel supplier API migration from v1 to v3 via a parallel versioned route — 100% of the booking flow moved with zero disruption, booking creation ~74% faster.</li>
-                            <li>Built self-service hotel cancellation with automatic wallet refund in one atomic transaction: 80% fewer DB round trips, no double refunds.</li>
-                            <li>Led booking-flow architecture for Visa with BookingBash; API responses 40–50% faster, cache hits up to 99% faster via Redis.</li>
-                            <li>Built loyalty redemption, subscriptions, instalment payments and a slab-based incentive engine; led hotel B2E approvals and multi-supplier aggregation.</li>
-                            <li>Modularised AngularJS frontends for IndiGo, BookYourVoyage and Akasa; code reviews and KT sessions for the team.</li>
-                        </ul>
-                    </article>
-                    <article class="job">
-                        <p class="job-when">Mar 2023 → May 2025 · Mumbai</p>
-                        <h3>Software Engineer @ iorta Technology Solutions</h3>
-                        <ul>
-                            <li>Built an AWS Lambda + CloudFormation Dynamic Form Builder and claim workflows for Tata AIG, deployed via Docker.</li>
-                            <li>Node.js and MongoDB services for ETLI (auth, validation, file handling, Excel automation) and NestJS modules including the CreditX Quality Check Module.</li>
-                            <li>Integrated Kafka, Zookeeper, Sentry and Pino logging across ETLI, Aviva, Phillife and Pramerica.</li>
-                        </ul>
-                    </article>
-                    <article class="job">
-                        <p class="job-when">May 2021 → Oct 2022 · Pune &amp; Mumbai</p>
-                        <h3>Software Engineer @ Tata Consultancy Services</h3>
-                        <ul>
-                            <li>Node.js, Express and MongoDB backend for an internal management system; C# simulation tool for Nissan AutoTest automation.</li>
-                            <li>OCR automation with Python and PyTesseract.</li>
-                        </ul>
-                    </article>
-                    <article class="job">
-                        <p class="job-when">2021</p>
-                        <h3>B.Sc. Computer Science @ University of Mumbai</h3>
-                    </article>
-                </div>
+                <article class="job">
+                    <p class="job-when">Jul 2025 – present · Mumbai</p>
+                    <h3>Software Engineer <span>Vernost</span></h3>
+                    <ul>
+                        <li>Led the migration of a monolithic Express backend to 8 stateless Node.js services exposing 454 REST routes, with a central DAO layer, Redis caching and a Puppeteer PDF pipeline.</li>
+                        <li>Built the entire Rail line of business single-handedly; led backend for Activities from search and price check to booking and cancellation with refunds.</li>
+                        <li>Led the hotel supplier API migration from v1 to v3 via a parallel versioned route — 100% of the booking flow moved with zero disruption, booking creation ~74% faster.</li>
+                        <li>Built self-service hotel cancellation with automatic wallet refund in one atomic transaction: 80% fewer DB round trips, no double refunds.</li>
+                        <li>Led booking-flow architecture for Visa with BookingBash; API responses 40–50% faster, cache hits up to 99% faster via Redis.</li>
+                        <li>Built loyalty redemption, subscriptions, instalment payments and a slab-based incentive engine; led hotel B2E approvals and multi-supplier aggregation.</li>
+                        <li>Modularised AngularJS frontends for IndiGo, BookYourVoyage and Akasa; code reviews and KT sessions for the team.</li>
+                    </ul>
+                </article>
+                <article class="job">
+                    <p class="job-when">Mar 2023 – May 2025 · Mumbai</p>
+                    <h3>Software Engineer <span>iorta Technology Solutions</span></h3>
+                    <ul>
+                        <li>Built an AWS Lambda + CloudFormation Dynamic Form Builder and claim workflows for Tata AIG, deployed via Docker.</li>
+                        <li>Node.js and MongoDB services for ETLI (auth, validation, file handling, Excel automation) and NestJS modules including the CreditX Quality Check Module.</li>
+                        <li>Integrated Kafka, Zookeeper, Sentry and Pino logging across ETLI, Aviva, Phillife and Pramerica.</li>
+                    </ul>
+                </article>
+                <article class="job">
+                    <p class="job-when">May 2021 – Oct 2022 · Pune &amp; Mumbai</p>
+                    <h3>Software Engineer <span>Tata Consultancy Services</span></h3>
+                    <ul>
+                        <li>Node.js, Express and MongoDB backend for an internal management system; C# simulation tool for Nissan AutoTest automation.</li>
+                        <li>OCR automation with Python and PyTesseract.</li>
+                    </ul>
+                </article>
+                <article class="job">
+                    <p class="job-when">2021</p>
+                    <h3>B.Sc. Computer Science <span>University of Mumbai</span></h3>
+                </article>
             </div>
         </section>
 
         <!-- SKILLS -->
-        <section class="win win-skills" id="win-skills" data-title="Control Panel — Skills" aria-labelledby="t-skills">
+        <section class="win win-skills" id="win-skills" data-title="Skills" aria-labelledby="t-skills">
             <header class="win-bar">
-                <h2 class="win-title" id="t-skills">Control Panel — Skills</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Skills">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise Skills">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Skills">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close Skills"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Skills"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Skills"></button>
                 </div>
+                <h2 class="win-title" id="t-skills">Skills</h2>
             </header>
             <div class="win-body">
                 <div class="skill-grid">
-                    <fieldset><legend>Backend</legend><p>Node.js · NestJS · Express.js · Fastify · TypeScript · REST APIs · Microservices · Event-driven architecture · Kafka · Redis</p></fieldset>
-                    <fieldset><legend>Frontend</legend><p>AngularJS · React.js · Next.js · React Native · Tailwind CSS</p></fieldset>
-                    <fieldset><legend>Data &amp; Cloud</legend><p>PostgreSQL · MongoDB · Drizzle ORM · Mongoose · Supabase · pgvector · AWS Lambda · CloudFormation · Docker · PM2</p></fieldset>
-                    <fieldset><legend>Security &amp; Quality</legend><p>AES · HMAC · Blind indexing · JWT · PII encryption · OWASP · Row-Level Security · Vitest · Jest · Property-based testing</p></fieldset>
-                    <fieldset><legend>AI</legend><p>Claude Code · LLM integration (Gemini, Groq, OpenRouter) · RAG · Embeddings</p></fieldset>
-                    <fieldset><legend>Languages</legend><p>JavaScript · TypeScript · Python · C#</p></fieldset>
+                    <section class="skill"><h3>Backend</h3><p>Node.js · NestJS · Express.js · Fastify · TypeScript · REST APIs · Microservices · Event-driven architecture · Kafka · Redis</p></section>
+                    <section class="skill"><h3>Frontend</h3><p>AngularJS · React.js · Next.js · React Native · Tailwind CSS</p></section>
+                    <section class="skill"><h3>Data &amp; Cloud</h3><p>PostgreSQL · MongoDB · Drizzle ORM · Mongoose · Supabase · pgvector · AWS Lambda · CloudFormation · Docker · PM2</p></section>
+                    <section class="skill"><h3>Security &amp; Quality</h3><p>AES · HMAC · Blind indexing · JWT · PII encryption · OWASP · Row-Level Security · Vitest · Jest · Property-based testing</p></section>
+                    <section class="skill"><h3>AI</h3><p>Claude Code · LLM integration (Gemini, Groq, OpenRouter) · RAG · Embeddings</p></section>
+                    <section class="skill"><h3>Languages</h3><p>JavaScript · TypeScript · Python · C#</p></section>
                 </div>
             </div>
         </section>
 
-        <!-- DEFENDER -->
-        <section class="win win-defender" id="win-defender" data-title="defender.log" aria-labelledby="t-defender">
+        <!-- SECURITY -->
+        <section class="win win-security" id="win-security" data-title="Security" aria-labelledby="t-security">
             <header class="win-bar">
-                <h2 class="win-title" id="t-defender">defender.log</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise defender.log">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise defender.log">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close defender.log">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close Security"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Security"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Security"></button>
                 </div>
+                <h2 class="win-title" id="t-security">Security</h2>
             </header>
             <div class="win-body">
-                <p class="shield">System protected</p>
-                <div class="inset log">
-                    <p><b>[FIXED]</b> User-enumeration flaw</p>
-                    <p><b>[FIXED]</b> HMAC timing flaw</p>
-                    <p><b>[FIXED]</b> NoSQL injection</p>
-                    <p><b>[DEPLOYED]</b> PII encryption across 12 repositories — AES + HMAC blind indexes</p>
-                    <p><b>[BUILT]</b> BBAEO &amp; BBS SSO decryption</p>
-                </div>
+                <p class="shield">All clear — protections in place</p>
+                <ul class="checks">
+                    <li><b>Fixed</b> User-enumeration flaw</li>
+                    <li><b>Fixed</b> HMAC timing flaw</li>
+                    <li><b>Fixed</b> NoSQL injection</li>
+                    <li><b>Shipped</b> PII encryption across 12 repositories — AES + HMAC blind indexes</li>
+                    <li><b>Built</b> BBAEO &amp; BBS SSO decryption</li>
+                </ul>
             </div>
         </section>
 
-        <!-- PROJECTS FOLDER -->
-        <section class="win win-projects" id="win-projects" data-title="C:\Projects" aria-labelledby="t-projects">
+        <!-- PROJECTS -->
+        <section class="win win-projects" id="win-projects" data-title="Projects" aria-labelledby="t-projects">
             <header class="win-bar">
-                <h2 class="win-title" id="t-projects">C:\Projects</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Projects">_</button>
-                    <button type="button" class="wc" data-act="max" aria-label="Maximise Projects">□</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Projects">×</button>
+                <div class="lights">
+                    <button type="button" class="tl tl-close" data-act="close" aria-label="Close Projects"></button>
+                    <button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Projects"></button>
+                    <button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Projects"></button>
                 </div>
+                <h2 class="win-title" id="t-projects">Projects</h2>
             </header>
             <div class="win-body">
-                <div class="inset folder">
-                    <button type="button" class="fico" data-open="p-victor"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="26" rx="2" fill="#000080" stroke="#000" stroke-width="2"/><circle cx="14" cy="18" r="3" fill="#7cf"/><circle cx="26" cy="18" r="3" fill="#7cf"/><path d="M14 25h12" stroke="#7cf" stroke-width="2"/></svg><span>VICTOR</span></button>
-                    <button type="button" class="fico" data-open="p-iazan"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="20" cy="18" r="8" fill="none" stroke="#000080" stroke-width="3"/><path d="M20 13v5l4 3" stroke="#000080" stroke-width="2" fill="none"/></svg><span>IAzan</span></button>
-                    <button type="button" class="fico" data-open="p-paisa"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="34" height="22" fill="#2e8b57" stroke="#000" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg><span>Paisa</span></button>
-                    <button type="button" class="fico" data-open="p-khul"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="14" width="30" height="22" fill="#ffd84d" stroke="#000" stroke-width="2"/><path d="M12 14V9a8 8 0 0116 0v5" fill="none" stroke="#000" stroke-width="3"/><rect x="18" y="21" width="4" height="8" fill="#000"/></svg><span>khuljasimsim</span></button>
-                    <button type="button" class="fico" data-open="p-chat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 5h26v18H13l-6 6v-6H3z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M15 27h7l6 6v-6h9V12h-6" fill="#ffd84d" stroke="#000" stroke-width="2"/></svg><span>Chatroom</span></button>
-                    <button type="button" class="fico" data-open="p-hms"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M20 11v18M11 20h18" stroke="#c00000" stroke-width="5"/></svg><span>HMS</span></button>
-                    <button type="button" class="fico" data-open="p-old"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 8h14l3 4h19v22H2z" fill="#d9b84a" stroke="#000" stroke-width="2"/></svg><span>Old stuff</span></button>
+                <div class="folder">
+                    <button type="button" class="fico" data-open="p-victor"><span class="app-ic" style="background:linear-gradient(#6d5dfc,#3b2bb8)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="9.5" cy="12" r="1.4" fill="#fff"/><circle cx="14.5" cy="12" r="1.4" fill="#fff"/></svg></span><span>VICTOR</span></button>
+                    <button type="button" class="fico" data-open="p-iazan"><span class="app-ic" style="background:linear-gradient(#34d399,#047857)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 8v4l3 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>IAzan</span></button>
+                    <button type="button" class="fico" data-open="p-paisa"><span class="app-ic" style="background:linear-gradient(#fbbf24,#d97706)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12.5" r="2.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span>Paisa</span></button>
+                    <button type="button" class="fico" data-open="p-khul"><span class="app-ic" style="background:linear-gradient(#f472b6,#be185d)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span>khuljasimsim</span></button>
+                    <button type="button" class="fico" data-open="p-chat"><span class="app-ic" style="background:linear-gradient(#60a5fa,#1d4ed8)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span>Chatroom</span></button>
+                    <button type="button" class="fico" data-open="p-hms"><span class="app-ic" style="background:linear-gradient(#f87171,#b91c1c)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>HMS</span></button>
+                    <button type="button" class="fico" data-open="p-old"><span class="app-ic" style="background:linear-gradient(#93c5fd,#3b82f6)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z" fill="#fff"/></svg></span><span>Old stuff</span></button>
                 </div>
-                <p class="status-line">7 object(s)</p>
             </div>
         </section>
 
-        <!-- PROJECT: VICTOR -->
+        <!-- PROJECT WINDOWS -->
         <section class="win win-proj" id="win-p-victor" data-title="VICTOR" aria-labelledby="t-p-victor">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-victor">VICTOR</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise VICTOR">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close VICTOR">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag tag-wip">● In progress</p>
-                    <h3>VICTOR — personal AI assistant</h3>
-                    <p>A NestJS + Next.js app with a multi-provider LLM router, circuit breakers, SSE streaming and pgvector semantic memory.</p>
-                    <p class="stack">NestJS · Next.js · Supabase · pgvector · SSE · TypeScript</p>
-                </div>
-                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/victor" target="_blank" rel="noreferrer">View code ↗</a></div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close VICTOR"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise VICTOR"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-victor">VICTOR</h2></header>
+            <div class="win-body proj">
+                <p class="tag tag-wip">In progress</p>
+                <h3>VICTOR — personal AI assistant</h3>
+                <p>A NestJS + Next.js app with a multi-provider LLM router, circuit breakers, SSE streaming and pgvector semantic memory.</p>
+                <p class="stack">NestJS · Next.js · Supabase · pgvector · SSE · TypeScript</p>
+                <div class="btn-row"><a class="pill" href="https://github.com/shaheryarshaikh1011/victor" target="_blank" rel="noreferrer">View code ↗</a></div>
             </div>
         </section>
-
-        <!-- PROJECT: IAZAN -->
         <section class="win win-proj" id="win-p-iazan" data-title="IAzan" aria-labelledby="t-p-iazan">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-iazan">IAzan</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise IAzan">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close IAzan">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag tag-live">● Live</p>
-                    <h3>IAzan — Islamic web app</h3>
-                    <p>Prayer times, Quranic content, calendar events and daily dhikr in one calm, focused product. A React Native companion app is in progress.</p>
-                    <p class="stack">Web app · React Native (mobile) · Customisable UI</p>
-                </div>
-                <div class="btn-row"><a class="btn btn-default" href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">Open i-azan.vercel.app ↗</a></div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close IAzan"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise IAzan"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-iazan">IAzan</h2></header>
+            <div class="win-body proj">
+                <p class="tag tag-live">● Live</p>
+                <h3>IAzan — Islamic web app</h3>
+                <p>Prayer times, Quranic content, calendar events and daily dhikr in one calm, focused product. A React Native companion app is in progress.</p>
+                <p class="stack">Web app · React Native (mobile) · Customisable UI</p>
+                <div class="btn-row"><a class="pill pill-primary" href="https://i-azan.vercel.app" target="_blank" rel="noreferrer">Open i-azan.vercel.app ↗</a></div>
             </div>
         </section>
-
-        <!-- PROJECT: PAISA -->
         <section class="win win-proj" id="win-p-paisa" data-title="Paisa" aria-labelledby="t-p-paisa">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-paisa">Paisa</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Paisa">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Paisa">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag">● Private repo</p>
-                    <h3>Paisa — expense manager</h3>
-                    <p>A full-stack expense app with JWT auth, income/expense/card-bill/SIP tracking, a calendar view, budgets and predictive analytics. Recurring daily and monthly entries are generated lazily — no cron jobs needed.</p>
-                    <p class="stack">Node.js · Express · MongoDB · Mongoose · JWT · fast-check</p>
-                </div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Paisa"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Paisa"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-paisa">Paisa</h2></header>
+            <div class="win-body proj">
+                <p class="tag">Private repo</p>
+                <h3>Paisa — expense manager</h3>
+                <p>A full-stack expense app with JWT auth, income/expense/card-bill/SIP tracking, a calendar view, budgets and predictive analytics. Recurring daily and monthly entries are generated lazily — no cron jobs needed.</p>
+                <p class="stack">Node.js · Express · MongoDB · Mongoose · JWT · fast-check</p>
             </div>
         </section>
-
-        <!-- PROJECT: KHULJASIMSIM -->
         <section class="win win-proj" id="win-p-khul" data-title="khuljasimsim" aria-labelledby="t-p-khul">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-khul">khuljasimsim</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise khuljasimsim">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close khuljasimsim">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag">● Private repo</p>
-                    <h3>khuljasimsim — sell digital content</h3>
-                    <p>A Gumroad-lite SaaS for selling and delivering digital content: Razorpay checkout, file uploads and email delivery, with Jest and property-based tests.</p>
-                    <p class="stack">Node.js · Express · MongoDB · Razorpay · Nodemailer · Jest</p>
-                </div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close khuljasimsim"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise khuljasimsim"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-khul">khuljasimsim</h2></header>
+            <div class="win-body proj">
+                <p class="tag">Private repo</p>
+                <h3>khuljasimsim — sell digital content</h3>
+                <p>A Gumroad-lite SaaS for selling and delivering digital content: Razorpay checkout, file uploads and email delivery, with Jest and property-based tests.</p>
+                <p class="stack">Node.js · Express · MongoDB · Razorpay · Nodemailer · Jest</p>
             </div>
         </section>
-
-        <!-- PROJECT: CHATROOM -->
         <section class="win win-proj" id="win-p-chat" data-title="Chatroom" aria-labelledby="t-p-chat">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-chat">Chatroom</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Chatroom">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Chatroom">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag">● Private repo</p>
-                    <h3>Chatroom — anonymous real-time chat</h3>
-                    <p>An anonymous, subscription-based chatroom with real-time rooms over Socket.io, JWT auth and MongoDB persistence.</p>
-                    <p class="stack">Node.js · Express · Socket.io · MongoDB · JWT · bcrypt</p>
-                </div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Chatroom"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Chatroom"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-chat">Chatroom</h2></header>
+            <div class="win-body proj">
+                <p class="tag">Private repo</p>
+                <h3>Chatroom — anonymous real-time chat</h3>
+                <p>An anonymous, subscription-based chatroom with real-time rooms over Socket.io, JWT auth and MongoDB persistence.</p>
+                <p class="stack">Node.js · Express · Socket.io · MongoDB · JWT · bcrypt</p>
             </div>
         </section>
-
-        <!-- PROJECT: HMS -->
         <section class="win win-proj" id="win-p-hms" data-title="HMS" aria-labelledby="t-p-hms">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-hms">HMS</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise HMS">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close HMS">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag">● Open source</p>
-                    <h3>HMS — hospital management system</h3>
-                    <p>A web app with separate admin and receptionist panels to keep and manage records of patients, doctors and appointments.</p>
-                    <p class="stack">Node.js · Express · EJS · Passport · MongoDB · SendGrid</p>
-                </div>
-                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/hms" target="_blank" rel="noreferrer">View code ↗</a></div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close HMS"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise HMS"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-hms">HMS</h2></header>
+            <div class="win-body proj">
+                <p class="tag">Open source</p>
+                <h3>HMS — hospital management system</h3>
+                <p>A web app with separate admin and receptionist panels to keep and manage records of patients, doctors and appointments.</p>
+                <p class="stack">Node.js · Express · EJS · Passport · MongoDB · SendGrid</p>
+                <div class="btn-row"><a class="pill" href="https://github.com/shaheryarshaikh1011/hms" target="_blank" rel="noreferrer">View code ↗</a></div>
             </div>
         </section>
-
-        <!-- OLD STUFF FOLDER -->
-        <section class="win win-proj" id="win-p-old" data-title="C:\Projects\Old stuff" aria-labelledby="t-p-old">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-p-old">C:\Projects\Old stuff</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Old stuff">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Old stuff">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <p class="tag">● Open source · 2023</p>
-                    <h3>MiniMafiaWars</h3>
-                    <p>A text-based game that runs in the terminal: earn money, buy weapons and food, manage your health and inventory.</p>
-                    <p class="stack">Node.js · readline</p>
-                </div>
-                <div class="btn-row"><a class="btn" href="https://github.com/shaheryarshaikh1011/MiniMafiaWars" target="_blank" rel="noreferrer">View code ↗</a></div>
+        <section class="win win-proj" id="win-p-old" data-title="Old stuff" aria-labelledby="t-p-old">
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Old stuff"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Old stuff"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-p-old">Old stuff</h2></header>
+            <div class="win-body proj">
+                <p class="tag">Open source · 2023</p>
+                <h3>MiniMafiaWars</h3>
+                <p>A text-based game that runs in the terminal: earn money, buy weapons and food, manage your health and inventory.</p>
+                <p class="stack">Node.js · readline</p>
+                <div class="btn-row"><a class="pill" href="https://github.com/shaheryarshaikh1011/MiniMafiaWars" target="_blank" rel="noreferrer">View code ↗</a></div>
             </div>
         </section>
 
         <!-- RESUME -->
-        <section class="win win-resume" id="win-resume" data-title="Resume.pdf" aria-labelledby="t-resume">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-resume">Resume.pdf</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise Resume">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close Resume">×</button>
-                </div>
-            </header>
-            <div class="win-body">
-                <div class="inset proj">
-                    <h3>Shaheryar_Shaikh_Resume.pdf</h3>
-                    <p>1 page · Updated October 2026 · 50 KB</p>
+        <section class="win win-resume" id="win-resume" data-title="Résumé" aria-labelledby="t-resume">
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Résumé"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Résumé"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-resume">Shaheryar_Shaikh_Resume.pdf</h2></header>
+            <div class="win-body proj">
+                <div class="pdf-row">
+                    <span class="pdf-ic" aria-hidden="true">PDF</span>
+                    <div><h3>Shaheryar_Shaikh_Resume.pdf</h3><p class="stack">1 page · Updated October 2026 · 50 KB</p></div>
                 </div>
                 <div class="btn-row">
-                    <a class="btn btn-default" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download</a>
-                    <a class="btn" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
+                    <a class="pill pill-primary" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download</a>
+                    <a class="pill" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
                 </div>
             </div>
         </section>
 
         <!-- CONTACT -->
         <section class="win win-contact" id="win-contact" data-title="New Message" aria-labelledby="t-contact">
-            <header class="win-bar">
-                <h2 class="win-title" id="t-contact">New Message</h2>
-                <div class="win-ctrls">
-                    <button type="button" class="wc" data-act="min" aria-label="Minimise New Message">_</button>
-                    <button type="button" class="wc" data-act="close" aria-label="Close New Message">×</button>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close New Message"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise New Message"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-contact">New Message</h2></header>
+            <form class="win-body mail" id="mail-form" action="mailto:sherishaikh2611@gmail.com" method="post" enctype="text/plain">
+                <label class="field"><span>To:</span><input type="text" value="Shaheryar Shaikh <sherishaikh2611@gmail.com>" readonly></label>
+                <label class="field"><span>From:</span><input type="text" name="name" id="mail-name" autocomplete="name" placeholder="Your name" required></label>
+                <label class="field"><span>Subject:</span><input type="text" name="subject" id="mail-subject" value="Let's work together"></label>
+                <label class="field-msg"><span class="sr-only">Message</span><textarea name="message" id="mail-msg" rows="7" placeholder="Hi Shaheryar, …" required></textarea></label>
+                <div class="btn-row">
+                    <button type="submit" class="pill pill-primary">Send</button>
+                    <a class="pill" href="mailto:sherishaikh2611@gmail.com">Open mail app</a>
                 </div>
-            </header>
-            <div class="win-body">
-                <form class="mail" id="mail-form" action="mailto:sherishaikh2611@gmail.com" method="post" enctype="text/plain">
-                    <label class="field"><span>To:</span><input type="text" value="sherishaikh2611@gmail.com" readonly></label>
-                    <label class="field"><span>Name:</span><input type="text" name="name" id="mail-name" autocomplete="name" required></label>
-                    <label class="field"><span>Subject:</span><input type="text" name="subject" id="mail-subject" value="Let's work together"></label>
-                    <label class="field field-msg"><span class="sr-only">Message</span><textarea name="message" id="mail-msg" rows="6" placeholder="Hi Shaheryar, ..." required></textarea></label>
-                    <div class="btn-row">
-                        <button type="submit" class="btn btn-default">Send</button>
-                        <a class="btn" href="mailto:sherishaikh2611@gmail.com">Open mail app</a>
-                    </div>
-                    <p class="status-line">Send opens your email app with this message ready to go.</p>
-                </form>
-            </div>
+                <p class="note">Send opens your email app with this message ready to go.</p>
+            </form>
         </section>
-
     </div>
-</div>
+</main>
 
-<!-- ============ START MENU ============ -->
-<div class="startmenu" id="startmenu" hidden>
-    <div class="startmenu-side"><span>Shaheryar<b>OS</b></span></div>
-    <ul>
-        <li><button type="button" data-open="about">Shaheryar.exe</button></li>
-        <li><button type="button" data-open="impact">Impact</button></li>
-        <li><button type="button" data-open="career">Career.log</button></li>
-        <li><button type="button" data-open="projects">Projects</button></li>
-        <li><button type="button" data-open="skills">Skills</button></li>
-        <li><button type="button" data-open="defender">Defender</button></li>
-        <li><button type="button" data-open="contact">Mail me</button></li>
-        <li class="sep"><a href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download resume</a></li>
-        <li><button type="button" id="shutdown-btn">Shut down...</button></li>
-    </ul>
-</div>
-
-<!-- ============ TASKBAR ============ -->
-<footer class="taskbar">
-    <button type="button" class="btn start" id="start" aria-haspopup="true" aria-expanded="false" aria-controls="startmenu">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#f00"/><rect x="9" y="1" width="6" height="6" fill="#0a0"/><rect x="1" y="9" width="6" height="6" fill="#00f"/><rect x="9" y="9" width="6" height="6" fill="#fc0"/></svg>
-        Start
-    </button>
-    <div class="tasks" id="tasks"></div>
-    <div class="tray">
-        <button type="button" class="tray-btn" id="sound" aria-pressed="false" aria-label="Turn sound on">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#000"/><path id="sound-waves" d="M11 5c1.5 1.5 1.5 4.5 0 6M13 3c2.5 2.5 2.5 7.5 0 10" fill="none" stroke="#000" stroke-width="1.5"/><path id="sound-x" d="M11 6l4 4M15 6l-4 4" stroke="#c00" stroke-width="1.5"/></svg>
-        </button>
-        <span class="clock" id="clock">Mumbai</span>
-    </div>
-</footer>
+<!-- ============ DOCK ============ -->
+<nav class="dock" aria-label="Dock">
+    <button type="button" class="dk" data-open="about" data-dock="about" aria-label="About"><img src="assets/img/magician-logo.jpg" alt="" width="52" height="52"><span class="dk-tip">About</span></button>
+    <button type="button" class="dk dk-desk" data-open="impact" data-dock="impact" aria-label="Impact"><span class="app-ic" style="background:linear-gradient(#ff8a65,#e53935)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dk-tip">Impact</span></button>
+    <button type="button" class="dk" data-open="career" data-dock="career" aria-label="Experience"><span class="app-ic" style="background:linear-gradient(#ffe066,#f5b400)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" fill="none" stroke="#7a5200" stroke-width="1.8"/></svg></span><span class="dk-tip">Experience</span></button>
+    <button type="button" class="dk" data-open="projects" data-dock="projects" aria-label="Projects"><span class="app-ic" style="background:linear-gradient(#7dd3fc,#2b8fe0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z" fill="#fff"/></svg></span><span class="dk-tip">Projects</span></button>
+    <button type="button" class="dk" data-open="skills" data-dock="skills" aria-label="Skills"><span class="app-ic" style="background:#1c1c1e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l4 4-4 4M12 16h7" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dk-tip">Skills</span></button>
+    <button type="button" class="dk dk-desk" data-open="security" data-dock="security" aria-label="Security"><span class="app-ic" style="background:linear-gradient(#34c759,#248a3d)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="dk-tip">Security</span></button>
+    <span class="dk-sep dk-desk" aria-hidden="true"></span>
+    <button type="button" class="dk" data-open="contact" data-dock="contact" aria-label="Mail"><span class="app-ic" style="background:linear-gradient(#64b5ff,#1877f2)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span class="dk-tip">Mail</span></button>
+    <button type="button" class="dk dk-desk" data-open="resume" data-dock="resume" aria-label="Résumé"><span class="app-ic" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z" fill="none" stroke="#e5484d" stroke-width="1.8"/><path d="M9 14h7M9 18h5" stroke="#e5484d" stroke-width="1.8"/></svg></span><span class="dk-tip">Résumé</span></button>
+</nav>
 
 <script src="assets/js/os.js"></script>
 </body>

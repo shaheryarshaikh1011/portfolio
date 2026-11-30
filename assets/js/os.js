@@ -1,4 +1,4 @@
-/* Shaheryar OS — window manager, boot, sounds */
+/* Shaheryar OS — window manager, menus, dock, boot, sounds */
 (function () {
     'use strict';
 
@@ -8,8 +8,6 @@
     var mobileMQ = window.matchMedia('(max-width: 760px)');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var isMobile = function () { return mobileMQ.matches; };
-
-    var tasksEl = $('#tasks');
     var zTop = 10;
     var cascade = 0;
 
@@ -19,27 +17,24 @@
         set: function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* ignore */ } }
     };
 
-    /* ---------------- sound (Web Audio synth, muted by default) ---------------- */
+    /* ---------------- sound (soft synth, off by default) ---------------- */
     var soundOn = store.get('sos-sound') === '1';
     var actx = null;
-    function tone(freq, start, dur, type, vol) {
-        if (!actx) return;
-        var o = actx.createOscillator();
-        var g = actx.createGain();
-        o.type = type || 'square';
+    function tone(freq, start, dur, vol, type) {
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + start;
+        o.type = type || 'sine';
         o.frequency.value = freq;
-        g.gain.setValueAtTime(vol || 0.05, actx.currentTime + start);
-        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + start + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         o.connect(g); g.connect(actx.destination);
-        o.start(actx.currentTime + start);
-        o.stop(actx.currentTime + start + dur + 0.02);
+        o.start(t); o.stop(t + dur + 0.05);
     }
     var sfx = {
-        click: function () { tone(1200, 0, 0.03, 'square', 0.03); },
-        open: function () { tone(523, 0, 0.07); tone(784, 0.06, 0.09); },
-        close: function () { tone(784, 0, 0.06); tone(392, 0.05, 0.09); },
-        boot: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.35, 'triangle', 0.06); }); },
-        error: function () { tone(220, 0, 0.18, 'sawtooth', 0.05); }
+        tap: function () { tone(1400, 0, 0.05, 0.03); },
+        open: function () { tone(660, 0, 0.12, 0.05); tone(990, 0.05, 0.16, 0.04); },
+        close: function () { tone(880, 0, 0.1, 0.04); tone(587, 0.05, 0.14, 0.04); },
+        boot: function () { [261.6, 329.6, 392, 523.3].forEach(function (f) { tone(f, 0, 1.6, 0.05, 'triangle'); }); }
     };
     function play(name) {
         if (!soundOn) return;
@@ -66,142 +61,134 @@
     function win(id) { return document.getElementById('win-' + id); }
     function idOf(el) { return el.id.replace(/^win-/, ''); }
     function openWins() { return $$('.win.is-open'); }
+    function visibleWins() { return openWins().filter(function (w) { return !w.classList.contains('is-min'); }); }
+
+    function syncDock() {
+        $$('.dk[data-dock]').forEach(function (d) {
+            var w = win(d.dataset.dock);
+            d.classList.toggle('is-running', !!w && w.classList.contains('is-open'));
+        });
+    }
 
     function focusWin(el) {
         $$('.win.is-active').forEach(function (w) { w.classList.remove('is-active'); });
         el.classList.add('is-active');
         el.style.zIndex = ++zTop;
-        $$('.task').forEach(function (t) { t.classList.toggle('is-active', t.dataset.win === idOf(el) && !el.classList.contains('is-min')); });
     }
 
     function placeWin(el) {
         if (el.dataset.placed) return;
         var area = $('#windows').getBoundingClientRect();
         var w = el.offsetWidth, h = el.offsetHeight;
-        var id = idOf(el);
+        var free = area.width - (area.width > 1180 ? 340 : 0);
         var x, y;
-        if (id === 'about') { x = 128; y = 28; }
-        else if (id === 'impact') { x = area.width - w - 32; y = 48; }
-        else {
-            x = Math.round((area.width - w) / 2) + (cascade % 6) * 28 - 70;
-            y = 40 + (cascade % 6) * 28;
+        if (idOf(el) === 'about') {
+            x = Math.round((free - w) / 2);
+            y = Math.max(24, Math.round((area.height - h) / 2) - 10);
+        } else {
+            x = Math.round((free - w) / 2) + (cascade % 6) * 32 - 40;
+            y = 36 + (cascade % 6) * 30;
             cascade++;
         }
-        x = Math.max(110, Math.min(x, area.width - w - 8));
-        y = Math.max(8, Math.min(y, area.height - Math.min(h, area.height - 16) - 8));
+        x = Math.max(12, Math.min(x, area.width - w - 12));
+        y = Math.max(12, Math.min(y, area.height - Math.min(h, area.height - 16) - 8));
         el.style.left = x + 'px';
         el.style.top = y + 'px';
         el.dataset.placed = '1';
     }
 
-    function addTask(el) {
-        var id = idOf(el);
-        if ($('.task[data-win="' + id + '"]')) return;
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'task';
-        b.dataset.win = id;
-        b.textContent = el.dataset.title;
-        b.addEventListener('click', function () {
-            var w = win(id);
-            if (w.classList.contains('is-min')) { restore(w); }
-            else if (w.classList.contains('is-active') && !isMobile()) { minimise(w); }
-            else { focusWin(w); }
-        });
-        tasksEl.appendChild(b);
-    }
-
     function open(id, opts) {
+        opts = opts || {};
         var el = win(id);
         if (!el) return;
-        closeStart();
-        if (isMobile()) {
-            openWins().forEach(function (w) { if (w !== el) closeWin(w, true); });
-        }
-        var wasOpen = el.classList.contains('is-open') && !el.classList.contains('is-min');
+        closeMenu();
+        if (isMobile()) openWins().forEach(function (w) { if (w !== el) closeWin(w, true); });
+        var wasVisible = el.classList.contains('is-open') && !el.classList.contains('is-min');
         el.classList.add('is-open');
         el.classList.remove('is-min');
+        el.style.display = '';
         if (!isMobile()) placeWin(el);
-        addTask(el);
         focusWin(el);
-        if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
-        if (!wasOpen && !(opts && opts.silent)) play('open');
-        if (!(opts && opts.noFocus)) {
-            var body = $('.win-body', el);
-            if (body) body.scrollTop = 0;
-            var first = $('.win-ctrls .wc:last-child', el);
-            if (first && !(opts && opts.silent)) first.focus({ preventScroll: true });
+        if (!wasVisible && !opts.silent && !reduceMotion) {
+            el.classList.remove('is-opening'); void el.offsetWidth; el.classList.add('is-opening');
         }
+        if (id === 'impact') requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-animated'); }); });
+        if (!wasVisible && !opts.silent) play('open');
+        var body = $('.win-body', el);
+        if (body && !wasVisible) body.scrollTop = 0;
+        if (!opts.silent) { var first = $('.tl-close', el); if (first) first.focus({ preventScroll: true }); }
+        syncDock();
     }
 
     function closeWin(el, quiet) {
-        el.classList.remove('is-open', 'is-active', 'is-min', 'is-max');
-        if (idOf(el) === 'impact') el.classList.remove('is-animated');
-        var t = $('.task[data-win="' + idOf(el) + '"]');
-        if (t) t.remove();
+        el.classList.remove('is-open', 'is-active', 'is-min', 'is-max', 'is-opening', 'is-animated');
+        el.style.display = '';
         if (!quiet) play('close');
-        var rest = openWins().filter(function (w) { return !w.classList.contains('is-min'); });
+        var rest = visibleWins();
         if (rest.length) {
             rest.sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); });
             focusWin(rest[0]);
         } else if (isMobile() && !quiet) {
             open(/^p-/.test(idOf(el)) ? 'projects' : 'about', { silent: true });
         }
+        syncDock();
     }
 
     function minimise(el) {
         el.classList.add('is-min');
         el.classList.remove('is-active');
         el.style.display = 'none';
-        var t = $('.task[data-win="' + idOf(el) + '"]');
-        if (t) t.classList.remove('is-active');
-        play('click');
-    }
-    function restore(el) {
-        el.classList.remove('is-min');
-        el.style.display = '';
-        focusWin(el);
-        play('click');
+        play('tap');
+        var rest = visibleWins();
+        if (rest.length) {
+            rest.sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); });
+            focusWin(rest[0]);
+        }
     }
 
-    /* open buttons anywhere */
+    /* clicks: openers + traffic lights */
     document.addEventListener('click', function (e) {
         var opener = e.target.closest('[data-open]');
-        if (opener) { e.preventDefault(); open(opener.dataset.open); return; }
-        var ctrl = e.target.closest('.wc');
-        if (ctrl) {
-            var el = ctrl.closest('.win');
-            var act = ctrl.dataset.act;
-            if (act === 'close') closeWin(el);
-            else if (act === 'min') minimise(el);
-            else if (act === 'max') { el.classList.toggle('is-max'); focusWin(el); play('click'); }
+        if (opener) {
+            e.preventDefault();
+            var id = opener.dataset.open;
+            var w = win(id);
+            if (isMobile() && id === 'about' && w.classList.contains('is-active')) { closeMenu(); return; }
+            open(id);
+            return;
+        }
+        var tl = e.target.closest('.tl[data-act]');
+        if (tl) {
+            var el = tl.closest('.win');
+            var act = tl.dataset.act;
+            if (act === 'close') {
+                if (isMobile() && idOf(el) === 'about') return;
+                closeWin(el);
+            } else if (act === 'min') minimise(el);
+            else if (act === 'max') { el.classList.toggle('is-max'); focusWin(el); play('tap'); }
         }
     });
 
-    /* focus window on press */
     $$('.win').forEach(function (el) {
         el.addEventListener('pointerdown', function () { if (!el.classList.contains('is-active')) focusWin(el); });
         $('.win-bar', el).addEventListener('dblclick', function (e) {
-            if (isMobile() || e.target.closest('.wc')) return;
-            if ($('[data-act="max"]', el)) { el.classList.toggle('is-max'); play('click'); }
+            if (isMobile() || e.target.closest('.tl')) return;
+            if ($('.tl-max', el)) { el.classList.toggle('is-max'); play('tap'); }
         });
     });
 
     /* ---------------- dragging ---------------- */
     $$('.win-bar').forEach(function (bar) {
         bar.addEventListener('pointerdown', function (e) {
-            if (isMobile() || e.button !== 0 || e.target.closest('.wc')) return;
+            if (isMobile() || e.button !== 0 || e.target.closest('.tl')) return;
             var el = bar.closest('.win');
             if (el.classList.contains('is-max')) return;
             var area = $('#windows').getBoundingClientRect();
-            var sx = e.clientX, sy = e.clientY;
-            var ox = el.offsetLeft, oy = el.offsetTop;
+            var sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
             bar.setPointerCapture(e.pointerId);
             function move(ev) {
-                var nx = ox + ev.clientX - sx;
-                var ny = oy + ev.clientY - sy;
-                nx = Math.max(-el.offsetWidth + 80, Math.min(nx, area.width - 80));
-                ny = Math.max(0, Math.min(ny, area.height - 30));
+                var nx = Math.max(-el.offsetWidth + 100, Math.min(ox + ev.clientX - sx, area.width - 100));
+                var ny = Math.max(0, Math.min(oy + ev.clientY - sy, area.height - 44));
                 el.style.left = nx + 'px';
                 el.style.top = ny + 'px';
             }
@@ -216,38 +203,41 @@
         });
     });
 
-    /* ---------------- start menu ---------------- */
-    var startBtn = $('#start');
-    var startMenu = $('#startmenu');
-    function closeStart() {
-        startMenu.hidden = true;
-        startBtn.setAttribute('aria-expanded', 'false');
-        startBtn.classList.remove('is-down');
+    /* ---------------- logo / mobile menu ---------------- */
+    var menu = $('#logo-menu');
+    var menuBtns = [$('#logo-btn'), $('#burger')];
+    function closeMenu() {
+        menu.hidden = true;
+        menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     }
-    startBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var willOpen = startMenu.hidden;
-        startMenu.hidden = !willOpen;
-        startBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        startBtn.classList.toggle('is-down', willOpen);
-        play('click');
-        if (willOpen) { var f = $('button, a', startMenu); if (f) f.focus(); }
+    menuBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var willOpen = menu.hidden;
+            closeMenu();
+            if (willOpen) {
+                menu.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                play('tap');
+                var f = $('button, a', menu); if (f) f.focus();
+            }
+        });
     });
     document.addEventListener('pointerdown', function (e) {
-        if (!startMenu.hidden && !e.target.closest('#startmenu') && !e.target.closest('#start')) closeStart();
+        if (!menu.hidden && !e.target.closest('#logo-menu') && !e.target.closest('#logo-btn') && !e.target.closest('#burger')) closeMenu();
     });
 
     /* ---------------- keyboard ---------------- */
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        if (!startMenu.hidden) { closeStart(); startBtn.focus(); return; }
+        if (!menu.hidden) { closeMenu(); return; }
         var active = $('.win.is-active');
         if (active && !(isMobile() && idOf(active) === 'about')) closeWin(active);
     });
 
     /* ---------------- shut down ---------------- */
     $('#shutdown-btn').addEventListener('click', function () {
-        closeStart();
+        closeMenu();
         play('close');
         $('#shutdown').hidden = false;
         $('#restart').focus();
@@ -257,26 +247,12 @@
         location.reload();
     });
 
-    /* ---------------- photo enhance ---------------- */
-    var photo = $('#photo');
-    var enhance = $('#enhance');
-    enhance.addEventListener('click', function () {
-        var real = enhance.getAttribute('aria-pressed') !== 'true';
-        enhance.setAttribute('aria-pressed', real ? 'true' : 'false');
-        enhance.textContent = real ? 'Pixelate' : 'Enhance';
-        photo.src = real ? photo.dataset.real : photo.dataset.pixel;
-        photo.classList.toggle('is-real', real);
-        play('click');
-    });
-    var preload = new Image(); preload.src = photo.dataset.real;
-
     /* ---------------- contact (mailto) ---------------- */
     $('#mail-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = $('#mail-name').value.trim();
         var subject = $('#mail-subject').value.trim() || 'Hello';
-        var msg = $('#mail-msg').value.trim();
-        var body = msg + (name ? '\n\n— ' + name : '');
+        var body = $('#mail-msg').value.trim() + (name ? '\n\n— ' + name : '');
         window.location.href = 'mailto:sherishaikh2611@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         play('open');
     });
@@ -285,7 +261,10 @@
     var clock = $('#clock');
     function tick() {
         try {
-            clock.textContent = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date()) + ' IST';
+            var d = new Date(), tz = 'Asia/Kolkata';
+            var day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz }).format(d).replace(',', '');
+            var time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d);
+            clock.textContent = day + '  ' + time;
         } catch (e) { clock.textContent = 'Mumbai'; }
     }
     tick(); setInterval(tick, 30000);
@@ -293,68 +272,39 @@
     /* ---------------- layout switch ---------------- */
     function onLayoutChange() {
         if (isMobile()) {
-            var open_ = openWins().filter(function (w) { return !w.classList.contains('is-min'); });
-            open_.sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); });
-            openWins().forEach(function (w, i) { if (w !== open_[0]) closeWin(w, true); });
-            if (!open_[0]) open('about', { silent: true, noFocus: true });
-            $$('.win').forEach(function (w) { w.style.display = ''; });
+            var vis = visibleWins().sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); });
+            openWins().forEach(function (w) { if (w !== vis[0]) closeWin(w, true); });
+            if (!vis[0]) open('about', { silent: true });
         } else {
             openWins().forEach(placeWin);
         }
+        syncDock();
     }
     if (mobileMQ.addEventListener) mobileMQ.addEventListener('change', onLayoutChange);
     else if (mobileMQ.addListener) mobileMQ.addListener(onLayoutChange);
 
-    /* ---------------- initial desktop ---------------- */
-    function startDesktop() {
-        open('about', { silent: true, noFocus: true });
-        if (!isMobile() && window.innerWidth >= 1120) open('impact', { silent: true, noFocus: true });
-        if (!isMobile()) focusWin(win('about'));
-    }
+    /* ---------------- start ---------------- */
+    open('about', { silent: true });
 
-    /* ---------------- boot ---------------- */
     var boot = $('#boot');
-    var lines = [
-        'SHAHERYAR BIOS v5.0  (C) 2021-2026 Mumbai Systems',
-        'CPU: Backend-First Engineer @ ~5 yrs ........ <span class="ok">OK</span>',
-        'Memory test: Node.js NestJS Redis AWS ........ <span class="ok">OK</span>',
-        'Detecting services ... 8 found, 454 routes ... <span class="ok">OK</span>',
-        'Loading travel-tech drivers (Vernost) ........ <span class="ok">OK</span>',
-        'Starting Shaheryar OS ...'
-    ];
-    var booted = false;
-    var timers = [];
+    var done = false;
     function finishBoot() {
-        if (booted) return;
-        booted = true;
-        timers.forEach(clearTimeout);
+        if (done) return;
+        done = true;
         store.set('sos-booted', '1', true);
         boot.classList.add('is-done');
         play('boot');
-        setTimeout(function () { boot.remove(); }, 400);
+        setTimeout(function () { boot.remove(); }, 500);
         document.removeEventListener('keydown', finishBoot);
     }
-    function runBoot() {
-        var bios = $('#boot-bios');
-        var step = reduceMotion ? 80 : 260;
-        lines.forEach(function (l, i) {
-            timers.push(setTimeout(function () {
-                var p = document.createElement('p');
-                p.innerHTML = l;
-                bios.appendChild(p);
-            }, i * step));
-        });
-        var t0 = lines.length * step;
-        timers.push(setTimeout(function () { $('#boot-logo').classList.add('is-on'); }, t0));
-        [25, 55, 80, 100].forEach(function (v, i) {
-            timers.push(setTimeout(function () { $('#boot-bar').style.width = v + '%'; }, t0 + 150 + i * 220));
-        });
-        timers.push(setTimeout(finishBoot, t0 + 1250));
+    if (store.get('sos-booted', true) === '1') {
+        boot.remove();
+    } else {
+        var bar = $('#boot-bar');
+        var steps = reduceMotion ? [100] : [18, 42, 66, 88, 100];
+        steps.forEach(function (v, i) { setTimeout(function () { bar.style.width = v + '%'; }, 250 + i * 280); });
+        setTimeout(finishBoot, 250 + steps.length * 280 + 250);
         boot.addEventListener('click', finishBoot);
         document.addEventListener('keydown', finishBoot);
     }
-
-    startDesktop();
-    if (store.get('sos-booted', true) === '1') { boot.remove(); }
-    else { runBoot(); }
 })();
