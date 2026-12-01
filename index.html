@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#3a4fb8">
+    <meta name="theme-color" content="#3a4fb8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1030" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <title>Shaheryar Shaikh — I make slow systems disappear</title>
     <meta name="description" content="Shaheryar Shaikh is a full-stack engineer, backend at heart, in Mumbai. ~5 years building APIs and microservices for travel, insurance and fintech with Node.js, NestJS, Redis and AWS.">
     <meta name="author" content="Shaheryar Shaikh">
@@ -92,7 +94,7 @@
         <button type="button" data-open="contact">Contact</button>
     </div>
     <hr>
-    <a href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download résumé</a>
+    <button type="button" data-open="resume">Résumé</button>
     <a href="https://github.com/shaheryarshaikh1011" target="_blank" rel="noreferrer">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/shaheryarshaikh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
     <hr>
@@ -386,16 +388,18 @@
 
         <!-- RESUME -->
         <section class="win win-resume" data-card="assets/img/cards/six-of-wands.webp" data-card-name="Six of Wands" id="win-resume" data-title="Résumé" aria-labelledby="t-resume">
-            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Résumé"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Résumé"></button><span class="tl tl-off"></span></div><h2 class="win-title" id="t-resume">Shaheryar_Shaikh_Resume.pdf</h2></header>
-            <div class="win-body proj">
-                <div class="pdf-row">
-                    <span class="pdf-ic" aria-hidden="true">PDF</span>
-                    <div><h3>Shaheryar_Shaikh_Resume.pdf</h3><p class="stack">1 page · Updated October 2026 · 50 KB</p></div>
-                </div>
+            <header class="win-bar"><div class="lights"><button type="button" class="tl tl-close" data-act="close" aria-label="Close Résumé"></button><button type="button" class="tl tl-min" data-act="min" aria-label="Minimise Résumé"></button><button type="button" class="tl tl-max" data-act="max" aria-label="Zoom Résumé"></button></div><h2 class="win-title" id="t-resume">Shaheryar_Shaikh_Resume.pdf</h2></header>
+            <div class="pdf-toolbar">
+                <span class="note">1 page · Updated October 2026</span>
                 <div class="btn-row">
                     <a class="pill pill-primary" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" download>Download</a>
-                    <a class="pill" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
+                    <a class="pill" href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer">Open PDF</a>
                 </div>
+            </div>
+            <div class="win-body pdf-view">
+                <a href="assets/resume/Shaheryar_Shaikh_Resume.pdf" target="_blank" rel="noreferrer" class="pdf-page" aria-label="Open the résumé PDF">
+                    <img src="assets/resume/resume-preview.webp" alt="Preview of Shaheryar Shaikh's one-page résumé" width="1100" height="1555" loading="lazy">
+                </a>
             </div>
         </section>
 

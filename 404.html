@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>404 · The Tower — Shaheryar Shaikh</title>
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font: 16px/1.5 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: #1d1d1f; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+            background:
+                radial-gradient(circle at 18% 14%, #7aa7ff 0, transparent 45%),
+                radial-gradient(circle at 86% 30%, #c58bff 0, transparent 42%),
+                radial-gradient(circle at 60% 96%, #ff9a6b 0, transparent 46%),
+                #3a4fb8;
+        }
+        .win {
+            width: min(440px, 100%); border-radius: 14px; overflow: hidden;
+            background: rgba(255, 255, 255, .64); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6);
+            border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 30px 80px rgba(10, 20, 60, .35);
+            animation: fall .9s cubic-bezier(.2, .8, .2, 1);
+        }
+        .bar { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(246, 246, 250, .7); border-bottom: 1px solid rgba(0, 0, 0, .07); font-size: 13px; font-weight: 600; color: #515154; }
+        .lights { position: absolute; left: 14px; display: flex; gap: 8px; }
+        .lights span { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; }
+        .lights span + span { background: #febc2e; } .lights span + span + span { background: #28c840; }
+        .body { padding: 28px 28px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: rgba(255, 255, 255, .58); }
+        .card { width: 170px; height: auto; border-radius: 4.5% / 2.6%; box-shadow: 0 18px 40px rgba(10, 10, 40, .35); transform: rotate(-4deg); }
+        .code { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6d28d9; margin: 8px 0 0; }
+        h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+        p { margin: 0; color: #3a3a3c; }
+        a.btn { margin-top: 6px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 9px; background: #0a66ff; color: #fff; font-weight: 600; text-decoration: none; }
+        a.btn:hover { background: #0057e0; }
+        @keyframes fall { 0% { transform: translateY(-30px) rotate(-3deg); opacity: 0; } 60% { transform: translateY(4px) rotate(1deg); opacity: 1; } 100% { transform: none; } }
+        @media (prefers-color-scheme: dark) {
+            body { color: #f2f2f7; background:
+                radial-gradient(circle at 18% 14%, #22307a 0, transparent 45%),
+                radial-gradient(circle at 86% 30%, #4a2380 0, transparent 42%),
+                radial-gradient(circle at 60% 96%, #6e2c4c 0, transparent 46%),
+                #0b1030; }
+            .win { background: rgba(36, 36, 48, .62); border-color: rgba(255, 255, 255, .1); }
+            .bar { background: rgba(44, 44, 56, .78); border-bottom-color: rgba(255, 255, 255, .06); color: #c7c7cc; }
+            .body { background: rgba(26, 26, 36, .62); }
+            p { color: #d1d1d6; }
+            .code { color: #b79cff; }
+            a.btn { background: #4c8dff; }
+        }
+        @media (prefers-reduced-motion: reduce) { .win { animation: none; } }
+    </style>
+</head>
+<body>
+    <main class="win" aria-labelledby="title">
+        <div class="bar"><div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>Page not found</div>
+        <div class="body">
+            <img class="card" src="/assets/img/cards/tower.webp" alt="The Tower tarot card" width="170" height="292">
+            <p class="code">404 · The Tower</p>
+            <h1 id="title">This page fell.</h1>
+            <p>Something broke on the way here. Let's rebuild on stronger foundations.</p>
+            <a class="btn" href="/">Back to the desktop</a>
+        </div>
+    </main>
+</body>
+</html>

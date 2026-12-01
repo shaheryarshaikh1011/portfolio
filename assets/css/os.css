@@ -323,7 +323,13 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
 .fico:hover { background: rgba(0, 0, 0, .05); }
 .app-ic { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
 .app-ic svg { width: 30px; height: 30px; }
-.win-proj, .win-resume { width: 460px; }
+.win-proj { width: 460px; }
+.win-resume { width: 640px; height: 760px; }
+.pdf-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: rgba(246, 246, 250, .7); border-bottom: 1px solid rgba(0, 0, 0, .07); }
+.pdf-toolbar .pill { min-height: 34px; padding: 6px 14px; font-size: 14px; }
+.pdf-view { background: rgba(120, 120, 135, .25); padding: 20px; align-items: center; }
+.pdf-page { display: block; width: 100%; max-width: 560px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); border-radius: 3px; overflow: hidden; background: #fff; }
+.pdf-page img { width: 100%; height: auto; display: block; }
 .proj h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .proj p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
 .proj .trick { background: linear-gradient(135deg, rgba(10, 102, 255, .08), rgba(197, 139, 255, .12)); border-radius: 12px; padding: 12px 14px 12px 38px; position: relative; color: var(--ink); font-size: 15px; line-height: 1.55; }
@@ -421,8 +427,64 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     .dk-tip { display: none; }
     .field input, .field-msg textarea { font-size: 16px; }
     .notif { left: 10px; right: 10px; width: auto; }
+    .win-resume { height: auto; }
+    .pdf-view { padding: 12px; }
     .meanings { gap: 6px; }
     .meanings p { font-size: 12.5px; }
+}
+
+/* ==========================================================
+   DARK MODE — follows the visitor's system setting
+   ========================================================== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #f2f2f7; --ink-2: #d1d1d6; --ink-3: #9a9aa2; --blue: #4c8dff;
+        --glass: rgba(36, 36, 48, .62); --glass-line: rgba(255, 255, 255, .1);
+        --surface: #2a2a35;
+    }
+    body {
+        background:
+            radial-gradient(circle at 18% 14%, #22307a 0, transparent 45%),
+            radial-gradient(circle at 86% 30%, #4a2380 0, transparent 42%),
+            radial-gradient(circle at 60% 96%, #6e2c4c 0, transparent 46%),
+            #0b1030;
+        background-attachment: fixed;
+    }
+    .menubar { background: rgba(18, 18, 28, .5); color: #f2f2f7; }
+    .mb-logo:hover, .mb-logo[aria-expanded="true"], .mb-app:hover, .mb-app[aria-expanded="true"],
+    .mb-menus button:hover, .mb-icon:hover { background: rgba(255, 255, 255, .12); }
+    .menu hr { background: rgba(255, 255, 255, .12); }
+    .moon-dark { fill: rgba(255, 255, 255, .16); }
+    .w-label, .w-sub, .role { color: #a1a1aa; }
+    .widget-link:hover, button.widget:hover { background: rgba(60, 60, 78, .8); }
+    .w-live, .tag-live, .shield, .badge { color: #30d158; }
+    .badge { background: rgba(48, 209, 88, .14); }
+    .tag-wip { color: #ff9f0a; }
+    .win-bar, .pdf-toolbar { background: rgba(44, 44, 56, .78); border-bottom-color: rgba(255, 255, 255, .06); }
+    .win-title { color: #c7c7cc; }
+    .win:not(.is-active) .win-title { color: #6e6e76; }
+    .win:not(.is-active) .tl:not(.tl-off), .tl-off { background: #4a4a52; }
+    .win-body { background: rgba(26, 26, 36, .62); }
+    .sidebar { background: rgba(34, 34, 46, .6); border-right-color: rgba(255, 255, 255, .06); }
+    .sidebar button:hover, .sidebar a:hover { background: rgba(255, 255, 255, .06); }
+    .sidebar .is-current { background: rgba(255, 255, 255, .1); }
+    .pill { background: rgba(255, 255, 255, .1); }
+    .pill:hover { background: rgba(255, 255, 255, .16); }
+    .pill-primary { background: var(--blue); color: #fff; }
+    .pill-primary:hover { background: #3a7bf0; }
+    .tile, .skill, .suit, .feats li, .checks li { background: var(--surface); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+    .job + .job, .proj .stack, .field { border-color: rgba(255, 255, 255, .08); }
+    .fico:hover { background: rgba(255, 255, 255, .06); }
+    .proj .trick { background: linear-gradient(135deg, rgba(76, 141, 255, .14), rgba(183, 156, 255, .16)); }
+    .proj .trick::before, .meanings .pos, .reading-title, .cod-label { color: #b79cff; }
+    .reading { background: linear-gradient(135deg, rgba(183, 156, 255, .1), rgba(76, 141, 255, .08)); }
+    .pdf-ic { background: #2a2a35; border-color: rgba(255, 255, 255, .12); }
+    .pdf-view { background: rgba(0, 0, 0, .3); }
+    .field:focus-within, .field-msg:focus-within { background: rgba(76, 141, 255, .1); }
+    .notif { background: rgba(40, 40, 54, .88); border-color: rgba(255, 255, 255, .1); }
+    .n-close { background: rgba(255, 255, 255, .1); }
+    .dk-sep { background: rgba(255, 255, 255, .2); }
+    .dk.is-running::after { background: rgba(255, 255, 255, .75); }
 }
 
 /* ==========================================================
