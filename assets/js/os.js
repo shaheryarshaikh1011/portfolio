@@ -150,9 +150,13 @@
         el.style.visibility = 'hidden';
         var r = el.getBoundingClientRect();
         var vh = window.innerHeight, vw = window.innerWidth;
-        var ch = Math.min(380, vh * 0.55), cw = Math.round(ch * 0.582);
+        /* the card is sized from the window it becomes, so the hand-off feels like one object */
+        var visTop = Math.max(r.top, 0), visBottom = Math.min(r.bottom, vh), visH = Math.max(visBottom - visTop, 200);
+        var ch = Math.round(Math.max(Math.min(visH * 0.92, vh * 0.72, 560), Math.min(300, vh * 0.6))), cw = Math.round(ch * 0.582);
         var cx = Math.min(Math.max(r.left + r.width / 2, cw / 2 + 12), vw - cw / 2 - 12);
-        var cy = Math.min(Math.max(r.top + Math.min(r.height, vh - r.top) / 2, ch / 2 + 12), vh - ch / 2 - 12);
+        var cy = Math.min(Math.max(visTop + visH / 2, ch / 2 + 12), vh - ch / 2 - 12);
+        var grow = Math.max(visH / ch, 1);
+        var startX = Math.min(cw / r.width, 1);
         var o = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
         var ox = o ? o.left + o.width / 2 : cx, oy = o ? o.top + o.height / 2 : vh;
         var card = document.createElement('div');
@@ -166,10 +170,12 @@
             el.style.visibility = '';
             el._revealing = false;
             play('open');
+            var origin = (cx - r.left) + 'px ' + (cy - r.top) + 'px';
             el.animate([
-                { transform: 'perspective(1600px) rotateY(-90deg)', opacity: .6 },
-                { transform: 'perspective(1600px) rotateY(0deg)', opacity: 1 }
-            ], { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+                { transform: 'perspective(2000px) rotateY(-90deg) scaleX(' + startX + ')', transformOrigin: origin, opacity: .85 },
+                { transform: 'perspective(2000px) rotateY(-30deg) scaleX(' + (startX + (1 - startX) * 0.55) + ')', transformOrigin: origin, opacity: 1, offset: 0.45 },
+                { transform: 'perspective(2000px) rotateY(0deg) scaleX(1)', transformOrigin: origin, opacity: 1 }
+            ], { duration: 700, easing: 'cubic-bezier(.25, .8, .25, 1)' });
         }
         card.animate([
             { transform: 'translate(' + (ox - cx) + 'px,' + (oy - cy) + 'px) scale(.16) rotate(-10deg)', opacity: 0 },
@@ -177,10 +183,10 @@
         ], { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' }).finished.then(function () {
             setTimeout(function () {
                 card.animate([
-                    { transform: 'perspective(1200px) rotateY(0deg)' },
-                    { transform: 'perspective(1200px) rotateY(90deg)' }
-                ], { duration: 380, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(finish, finish);
-            }, 380);
+                    { transform: 'perspective(1600px) rotateY(0deg) scaleY(1)' },
+                    { transform: 'perspective(1600px) rotateY(90deg) scaleY(' + grow.toFixed(3) + ')' }
+                ], { duration: 420, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(finish, finish);
+            }, 420);
         }, finish);
         setTimeout(finish, 2600);
     }
