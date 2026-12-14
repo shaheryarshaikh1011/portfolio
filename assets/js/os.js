@@ -318,6 +318,57 @@
     $('#widget-draw').addEventListener('click', function () { drawCard(this); });
     $('#cod-again').addEventListener('click', function () { drawCard(this); });
 
+    /* share the drawn card as a 1080x1920 story image */
+    function wrapText(ctx, text, x, y, maxW, lh) {
+        var words = text.split(' '), line = '', lines = [];
+        words.forEach(function (w) {
+            var t = line ? line + ' ' + w : w;
+            if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+        });
+        lines.push(line);
+        lines.forEach(function (l, i) { ctx.fillText(l, x, y + i * lh); });
+        return lines.length;
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    function cardImage() {
+        var img = $('#cod-img'), name = $('#cod-name').textContent, msg = $('#cod-msg').textContent;
+        var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        var ctx = cv.getContext('2d');
+        var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2e1065'); g.addColorStop(1, '#0b0a1a');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        for (var i = 0; i < 70; i++) { var sx = (i * 397) % W, sy = (i * 733) % H, r = (i % 3) + 1; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#c4b5fd'; ctx.font = '700 34px Inter, system-ui, sans-serif';
+        ctx.fillText('MY CARD FOR TODAY', W / 2, 200);
+        var ch = 900, cw = Math.round(ch * img.naturalWidth / img.naturalHeight), cx = (W - cw) / 2, cy = 270;
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 20;
+        roundRect(ctx, cx, cy, cw, ch, 24); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+        ctx.save(); roundRect(ctx, cx, cy, cw, ch, 24); ctx.clip(); ctx.drawImage(img, cx, cy, cw, ch); ctx.restore();
+        ctx.fillStyle = '#fff'; ctx.font = '800 76px Inter, system-ui, sans-serif';
+        ctx.fillText(name, W / 2, cy + ch + 140);
+        ctx.fillStyle = '#e9e3ff'; ctx.font = '500 44px Inter, system-ui, sans-serif';
+        wrapText(ctx, msg, W / 2, cy + ch + 230, 860, 62);
+        ctx.fillStyle = '#a78bfa'; ctx.font = '600 34px Inter, system-ui, sans-serif';
+        ctx.fillText('Draw yours at portfolio1011.vercel.app', W / 2, H - 110);
+        return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+    }
+    $('#cod-share').addEventListener('click', function () {
+        var btn = this, name = $('#cod-name').textContent, slug = name.toLowerCase().replace(/^the /, '').replace(/\s+/g, '-');
+        btn.disabled = true;
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(cardImage).then(function (blob) {
+            var file = new File([blob], 'my-tarot-card-' + slug + '.png', { type: 'image/png' });
+            var data = { files: [file], title: name, text: 'I drew ' + name + ' at portfolio1011.vercel.app' };
+            if (navigator.canShare && navigator.canShare(data)) return navigator.share(data).catch(function () {});
+            var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }).finally(function () { btn.disabled = false; });
+    });
+
     /* ---------------- keyboard ---------------- */
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;

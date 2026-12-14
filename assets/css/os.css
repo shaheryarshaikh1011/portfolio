@@ -470,8 +470,8 @@ button.widget:hover { background: rgba(255, 255, 255, .78); }
     .sidebar .is-current { background: rgba(255, 255, 255, .1); }
     .pill { background: rgba(255, 255, 255, .1); }
     .pill:hover { background: rgba(255, 255, 255, .16); }
-    .pill-primary { background: var(--blue); color: #fff; }
-    .pill-primary:hover { background: #3a7bf0; }
+    .pill-primary { background: #0a66ff; color: #fff; }
+    .pill-primary:hover { background: #2a7aff; }
     .tile, .skill, .suit, .feats li, .checks li { background: var(--surface); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
     .job + .job, .proj .stack, .field { border-color: rgba(255, 255, 255, .08); }
     .fico:hover { background: rgba(255, 255, 255, .06); }
